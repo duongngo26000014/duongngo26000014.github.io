@@ -1,20 +1,18 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router";
-import { PROJECT_DROPDOWN_ITEMS } from "../data/portfolio";
+import { ChevronDown, Menu, X } from "lucide-react";
+import { ASSIGNMENT_DROPDOWN_ITEMS } from "../data/portfolio";
+import { textContent } from "../constants";
 
-interface NavbarProps {
-  summaryOpen: boolean;
-  onSelectSummary: () => void;
-}
-
-export function Navbar({ summaryOpen, onSelectSummary }: NavbarProps) {
+export function Navbar() {
   const { pathname } = useLocation();
-  const isProjectsActive = pathname.startsWith("/projects");
-  const isHomeActive = pathname === "/" && !summaryOpen;
+  const isAssignmentsActive = pathname.startsWith("/assignments");
+  const isSummaryActive = pathname === "/summary";
+  const isHomeActive = pathname === "/";
 
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [mobileProjectsOpen, setMobileProjectsOpen] = useState(false);
+  const [mobileAssignmentsOpen, setMobileAssignmentsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -57,26 +55,17 @@ export function Navbar({ summaryOpen, onSelectSummary }: NavbarProps) {
           }}
           className="flex items-center gap-2.5 group focus:outline-none"
         >
-          <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#E85322] transition-transform group-hover:scale-105">
-            <svg
-              viewBox="0 0 16 16"
-              fill="none"
-              className="h-3.5 w-3.5 text-white"
-              aria-hidden="true"
-            >
-              <rect x="2.5" y="5" width="1.75" height="6" rx="0.875" fill="currentColor" />
-              <rect x="6.5" y="2.5" width="1.75" height="11" rx="0.875" fill="currentColor" />
-              <rect x="10.5" y="4.5" width="1.75" height="7" rx="0.875" fill="currentColor" />
-            </svg>
+          <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#E85322] font-mono text-[10px] font-bold tracking-tight text-white transition-transform group-hover:scale-105">
+            {textContent.site.logoMonogram}
           </span>
           <span className="text-[11px] font-semibold tracking-[0.16em] uppercase text-[#F5F2EB]">
-            ALEX RIVERA
+            {textContent.menu.brandName}
           </span>
         </Link>
 
         {/* Center: Desktop navigation */}
         <nav
-          aria-label="Primary navigation"
+          aria-label={textContent.menu.primaryNavAriaLabel}
           className="hidden md:flex items-center gap-1.5"
         >
           <Link
@@ -87,10 +76,10 @@ export function Navbar({ summaryOpen, onSelectSummary }: NavbarProps) {
                 : "text-[#D8D3CC] hover:text-white hover:bg-white/[0.06]"
             }`}
           >
-            Homepage
+            {textContent.menu.homepage}
           </Link>
 
-          {/* Projects Dropdown (6 items) */}
+          {/* Assignments Dropdown */}
           <div ref={dropdownRef} className="relative">
             <button
               type="button"
@@ -98,45 +87,35 @@ export function Navbar({ summaryOpen, onSelectSummary }: NavbarProps) {
               aria-haspopup="menu"
               onClick={() => setDropdownOpen((prev) => !prev)}
               className={`inline-flex items-center gap-1.5 rounded-md px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
-                isProjectsActive && !summaryOpen
+                isAssignmentsActive
                   ? "bg-[#332924] text-[#E66B43]"
                   : dropdownOpen
                     ? "bg-white/10 text-white"
                     : "text-[#D8D3CC] hover:text-white hover:bg-white/[0.06]"
               }`}
             >
-              <span>Projects</span>
-              <svg
-                viewBox="0 0 16 16"
-                fill="none"
+              <span>{textContent.menu.assignments}</span>
+              <ChevronDown
                 className={`h-3.5 w-3.5 transition-transform duration-150 ${
                   dropdownOpen ? "rotate-180" : ""
                 }`}
                 aria-hidden="true"
-              >
-                <path
-                  d="M4 6l4 4 4-4"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
+              />
             </button>
 
             {dropdownOpen && (
               <div
                 role="menu"
-                aria-label="Projects menu"
+                aria-label={textContent.menu.assignmentsMenuAriaLabel}
                 className="absolute left-1/2 mt-2 w-72 -translate-x-1/2 rounded-xl border border-white/10 bg-[#1F1C1A] p-1.5 shadow-2xl ring-1 ring-black/40"
               >
-                {PROJECT_DROPDOWN_ITEMS.map((item) => {
-                  const isCurrent = pathname === `/projects/${item.id}`;
+                {ASSIGNMENT_DROPDOWN_ITEMS.map((item) => {
+                  const isCurrent = pathname === `/assignments/${item.id}`;
                   return (
                     <Link
                       key={item.id}
                       role="menuitem"
-                      to={`/projects/${item.id}`}
+                      to={`/assignments/${item.id}`}
                       onClick={() => setDropdownOpen(false)}
                       className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left transition-colors group ${
                         isCurrent
@@ -171,7 +150,7 @@ export function Navbar({ summaryOpen, onSelectSummary }: NavbarProps) {
                             : "text-[#7D7770] group-hover:text-[#E66B43]"
                         }`}
                       >
-                        {item.number}
+                        {item.youtubeId ? textContent.video.badge : item.number}
                       </span>
                     </Link>
                   );
@@ -180,53 +159,36 @@ export function Navbar({ summaryOpen, onSelectSummary }: NavbarProps) {
             )}
           </div>
 
-          <button
-            type="button"
-            onClick={() => {
-              onSelectSummary();
-              setDropdownOpen(false);
-            }}
-            className={`rounded-md px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
-              summaryOpen
+          <Link
+            to="/summary"
+            onClick={() => setDropdownOpen(false)}
+            className={`rounded-md px-3.5 py-1.5 text-xs font-medium transition-colors ${
+              isSummaryActive
                 ? "bg-[#332924] text-[#E66B43]"
                 : "text-[#D8D3CC] hover:text-white hover:bg-white/[0.06]"
             }`}
           >
-            Summary
-          </button>
+            {textContent.menu.summary}
+          </Link>
         </nav>
 
         {/* Right: Monospace label (desktop) */}
         <div className="hidden lg:block font-mono text-[10px] tracking-[0.15em] text-[#8E8882] uppercase">
-          INDEPENDENT DESIGN &nbsp;/&nbsp; VOL. 01
+          {textContent.site.editionLabel}
         </div>
 
         {/* Mobile menu toggle */}
         <button
           type="button"
-          aria-label="Toggle navigation menu"
+          aria-label={textContent.menu.toggleMenuAriaLabel}
           aria-expanded={mobileMenuOpen}
           onClick={() => setMobileMenuOpen((prev) => !prev)}
           className="inline-flex md:hidden items-center justify-center rounded-md p-2 text-[#D8D3CC] hover:bg-white/[0.08] hover:text-white transition-colors cursor-pointer"
         >
           {mobileMenuOpen ? (
-            <svg viewBox="0 0 20 20" fill="none" className="h-5 w-5" aria-hidden="true">
-              <path
-                d="M5 5l10 10M15 5L5 15"
-                stroke="currentColor"
-                strokeWidth="1.6"
-                strokeLinecap="round"
-              />
-            </svg>
+            <X className="h-5 w-5" aria-hidden="true" />
           ) : (
-            <svg viewBox="0 0 20 20" fill="none" className="h-5 w-5" aria-hidden="true">
-              <path
-                d="M3 5.5h14M3 10h14M3 14.5h14"
-                stroke="currentColor"
-                strokeWidth="1.6"
-                strokeLinecap="round"
-              />
-            </svg>
+            <Menu className="h-5 w-5" aria-hidden="true" />
           )}
         </button>
       </div>
@@ -243,45 +205,35 @@ export function Navbar({ summaryOpen, onSelectSummary }: NavbarProps) {
                 : "text-[#D8D3CC] hover:bg-white/[0.06]"
             }`}
           >
-            Homepage
+            {textContent.menu.homepage}
           </Link>
 
           <div>
             <button
               type="button"
-              aria-expanded={mobileProjectsOpen}
-              onClick={() => setMobileProjectsOpen((prev) => !prev)}
+              aria-expanded={mobileAssignmentsOpen}
+              onClick={() => setMobileAssignmentsOpen((prev) => !prev)}
               className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm font-medium ${
-                isProjectsActive
+                isAssignmentsActive
                   ? "bg-[#332924] text-[#E66B43]"
                   : "text-[#D8D3CC] hover:bg-white/[0.06]"
               }`}
             >
-              <span>Projects</span>
-              <svg
-                viewBox="0 0 16 16"
-                fill="none"
+              <span>{textContent.menu.assignments}</span>
+              <ChevronDown
                 className={`h-4 w-4 transition-transform ${
-                  mobileProjectsOpen ? "rotate-180" : ""
+                  mobileAssignmentsOpen ? "rotate-180" : ""
                 }`}
                 aria-hidden="true"
-              >
-                <path
-                  d="M4 6l4 4 4-4"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
+              />
             </button>
 
-            {mobileProjectsOpen && (
+            {mobileAssignmentsOpen && (
               <div className="mt-1 space-y-0.5 pl-3 border-l border-white/10 ml-3">
-                {PROJECT_DROPDOWN_ITEMS.map((item) => (
+                {ASSIGNMENT_DROPDOWN_ITEMS.map((item) => (
                   <Link
                     key={item.id}
-                    to={`/projects/${item.id}`}
+                    to={`/assignments/${item.id}`}
                     onClick={() => setMobileMenuOpen(false)}
                     className="flex w-full items-center justify-between rounded-md px-3 py-2 text-left text-xs text-[#D8D3CC] hover:bg-white/[0.06]"
                   >
@@ -294,7 +246,7 @@ export function Navbar({ summaryOpen, onSelectSummary }: NavbarProps) {
                       <span className="text-[#8E8882]">· {item.category}</span>
                     </span>
                     <span className="font-mono text-[10px] text-[#7D7770]">
-                      {item.number}
+                      {item.youtubeId ? textContent.video.badge : item.number}
                     </span>
                   </Link>
                 ))}
@@ -302,23 +254,20 @@ export function Navbar({ summaryOpen, onSelectSummary }: NavbarProps) {
             )}
           </div>
 
-          <button
-            type="button"
-            onClick={() => {
-              onSelectSummary();
-              setMobileMenuOpen(false);
-            }}
+          <Link
+            to="/summary"
+            onClick={() => setMobileMenuOpen(false)}
             className={`block w-full rounded-lg px-3 py-2 text-left text-sm font-medium transition-colors ${
-              summaryOpen
+              isSummaryActive
                 ? "bg-[#332924] text-[#E66B43]"
                 : "text-[#D8D3CC] hover:bg-white/[0.06]"
             }`}
           >
-            Summary
-          </button>
+            {textContent.menu.summary}
+          </Link>
 
           <div className="pt-2 mt-2 border-t border-white/10 px-3 font-mono text-[10px] tracking-[0.14em] text-[#8E8882] uppercase">
-            INDEPENDENT DESIGN / VOL. 01
+            {textContent.site.editionLabel}
           </div>
         </div>
       )}

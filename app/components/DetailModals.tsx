@@ -1,28 +1,30 @@
 import { useEffect } from "react";
-import type { ProjectItem } from "../data/portfolio";
+import { X } from "lucide-react";
+import type { AssignmentItem } from "../data/portfolio";
+import { textContent } from "../constants";
 
-interface ProjectModalProps {
-  project: ProjectItem | null;
+interface AssignmentModalProps {
+  assignment: AssignmentItem | null;
   onClose: () => void;
 }
 
-export function ProjectModal({ project, onClose }: ProjectModalProps) {
+export function AssignmentModal({ assignment, onClose }: AssignmentModalProps) {
   useEffect(() => {
-    if (!project) return;
+    if (!assignment) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
     };
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
-  }, [project, onClose]);
+  }, [assignment, onClose]);
 
-  if (!project) return null;
+  if (!assignment) return null;
 
   return (
     <div
       role="dialog"
       aria-modal="true"
-      aria-label={project.title}
+      aria-label={assignment.title}
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs"
       onClick={onClose}
     >
@@ -34,14 +36,14 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
           <div className="flex items-center gap-3">
             <span
               className="h-10 w-10 rounded-lg shrink-0"
-              style={{ backgroundColor: project.color }}
+              style={{ backgroundColor: assignment.color }}
             />
             <div>
               <p className="font-mono text-[10px] tracking-[0.14em] text-[#8E8882] uppercase">
-                PROJECT {project.number} &nbsp;/&nbsp; {project.year}
+                {textContent.assignmentStream.itemLabelPrefix} {assignment.number} &nbsp;/&nbsp; {assignment.year}
               </p>
               <h3 className="text-xl font-bold tracking-tight text-[#1A1715]">
-                {project.title}
+                {assignment.title}
               </h3>
             </div>
           </div>
@@ -49,30 +51,23 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close project details"
+            aria-label={textContent.assignmentModal.closeAriaLabel}
             className="rounded-full p-1.5 text-[#7A746E] hover:bg-[#EAE6DF] hover:text-[#1A1715] transition-colors cursor-pointer"
           >
-            <svg viewBox="0 0 20 20" fill="none" className="h-5 w-5" aria-hidden="true">
-              <path
-                d="M5 5l10 10M15 5L5 15"
-                stroke="currentColor"
-                strokeWidth="1.6"
-                strokeLinecap="round"
-              />
-            </svg>
+            <X className="h-5 w-5" aria-hidden="true" />
           </button>
         </div>
 
         <p className="mt-4 text-sm leading-relaxed text-[#4E4944]">
-          {project.summary}
+          {assignment.summary}
         </p>
 
         <div className="mt-5 border-t border-[#E5E0D7] pt-4">
           <p className="font-mono text-[10px] tracking-[0.14em] text-[#8E8882] uppercase">
-            DELIVERABLES
+            {textContent.assignmentModal.deliverablesHeading}
           </p>
           <div className="mt-2.5 flex flex-wrap gap-2">
-            {project.deliverables.map((item) => (
+            {assignment.deliverables.map((item) => (
               <span
                 key={item}
                 className="rounded-full bg-[#EFECE6] px-3 py-1 text-xs font-medium text-[#3A3531]"
@@ -132,14 +127,7 @@ export function SummaryModal({ open, onClose }: SummaryModalProps) {
             aria-label="Close summary"
             className="rounded-full p-1.5 text-[#7A746E] hover:bg-[#EAE6DF] hover:text-[#1A1715] transition-colors cursor-pointer"
           >
-            <svg viewBox="0 0 20 20" fill="none" className="h-5 w-5" aria-hidden="true">
-              <path
-                d="M5 5l10 10M15 5L5 15"
-                stroke="currentColor"
-                strokeWidth="1.6"
-                strokeLinecap="round"
-              />
-            </svg>
+            <X className="h-5 w-5" aria-hidden="true" />
           </button>
         </div>
 

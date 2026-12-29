@@ -1,54 +1,60 @@
-interface ProfileSidebarProps {
-  onOpenSummary: () => void;
-}
+import { Link } from "react-router";
+import { ArrowUpRight } from "lucide-react";
+import { textContent } from "../constants";
 
-export function ProfileSidebar({ onOpenSummary }: ProfileSidebarProps) {
+export function ProfileSidebar() {
   return (
-    <aside aria-label="About Alex Rivera" className="lg:sticky lg:top-20">
+    <aside aria-label={textContent.profileSidebar.ariaLabel} className="lg:sticky lg:top-20">
       <div className="rounded-xl bg-[#EFECE6] p-6 sm:p-7">
-        <p className="font-mono text-[10px] sm:text-[11px] tracking-[0.16em] text-[#C85A32] uppercase">
-          PROFILE NOTES
-        </p>
+        {/* <p className="font-mono text-[10px] sm:text-[11px] tracking-[0.16em] text-[#C85A32] uppercase">
+        </p> */}
 
         <h2 className="mt-1.5 text-xl font-bold tracking-tight text-[#1A1715]">
-          About me
+          {textContent.profileSidebar.heading}
         </h2>
 
-        <p className="mt-3 text-sm leading-relaxed text-[#5E5852]">
-          I&apos;m Alex, an independent designer working across visual identity,
-          digital products, and motion.
-        </p>
+        {/* <p className="mt-3 text-sm leading-relaxed text-[#5E5852]">
+        </p> */}
 
         <div className="my-5 border-t border-[#DFDAD0]" />
 
         <dl className="space-y-4">
           <div>
             <dt className="font-mono text-[10px] tracking-[0.14em] text-[#8E8882] uppercase">
-              BASED IN
+              {textContent.profileSidebar.location}
             </dt>
             <dd className="mt-0.5 text-sm font-semibold text-[#1A1715]">
-              Brooklyn, NY
+              {textContent.profileSidebar.locationValue}
             </dd>
           </div>
 
           <div>
             <dt className="font-mono text-[10px] tracking-[0.14em] text-[#8E8882] uppercase">
-              FOCUS
+              {textContent.profileSidebar.yearOfBirth}
             </dt>
             <dd className="mt-0.5 text-sm font-semibold text-[#1A1715]">
-              Design &amp; art direction
+              {textContent.profileSidebar.yearOfBirthValue}
+            </dd>
+          </div>
+
+          <div>
+            <dt className="font-mono text-[10px] tracking-[0.14em] text-[#8E8882] uppercase">
+              {textContent.profileSidebar.interests}
+            </dt>
+            <dd className="mt-0.5 text-sm font-semibold text-[#1A1715]">
+              {textContent.profileSidebar.interestsValue}
+            </dd>
+          </div>
+
+          <div>
+            <dt className="font-mono text-[10px] tracking-[0.14em] text-[#8E8882] uppercase">
+              {textContent.profileSidebar.hobbies}
+            </dt>
+            <dd className="mt-0.5 text-sm font-semibold text-[#1A1715]">
+              {textContent.profileSidebar.hobbiesValue}
             </dd>
           </div>
         </dl>
-
-        <button
-          type="button"
-          onClick={onOpenSummary}
-          className="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold text-[#C85A32] hover:text-[#A84420] transition-colors cursor-pointer"
-        >
-          <span>Read summary</span>
-          <span aria-hidden="true">↗</span>
-        </button>
       </div>
     </aside>
   );

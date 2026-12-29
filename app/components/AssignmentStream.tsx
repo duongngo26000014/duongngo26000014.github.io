@@ -1,11 +1,13 @@
 import { Link } from "react-router";
-import { PROJECTS } from "../data/portfolio";
+import { ArrowRight } from "lucide-react";
+import { ASSIGNMENTS } from "../data/portfolio";
+import { textContent } from "../constants";
 
-interface ProjectStreamProps {
-  activeProjectId?: string;
+interface AssignmentStreamProps {
+  activeAssignmentId?: string;
 }
 
-function ProjectMotif({ index }: { index: number }) {
+function AssignmentMotif({ index }: { index: number }) {
   const offsets = [0, 7, 14, 21, 28];
   const rotate = (index * 18) % 90;
   return (
@@ -31,62 +33,62 @@ function ProjectMotif({ index }: { index: number }) {
   );
 }
 
-export function ProjectStream({
-  activeProjectId = PROJECTS[0].id,
-}: ProjectStreamProps) {
+export function AssignmentStream({
+  activeAssignmentId = ASSIGNMENTS[0].id,
+}: AssignmentStreamProps) {
   return (
-    <section id="projects" aria-label="Selected work">
+    <section id="assignments" aria-label={textContent.assignmentStream.ariaLabel}>
       {/* Section Header */}
       <div className="flex flex-wrap items-end justify-between gap-2 pb-4">
         <div>
-          <p className="font-mono text-[10px] sm:text-[11px] tracking-[0.16em] text-[#C85A32] uppercase">
-            THE PROJECT STREAM
-          </p>
           <h2 className="mt-1 text-2xl font-bold tracking-tight text-[#1A1715] sm:text-[1.75rem]">
-            Selected work
+            {textContent.assignmentStream.heading}
           </h2>
         </div>
 
         <a
-          href="#project-list"
+          href="#assignment-list"
           className="font-mono text-[10px] sm:text-[11px] tracking-[0.14em] text-[#7A746E] uppercase hover:text-[#1A1715] transition-colors"
         >
-          {String(PROJECTS.length).padStart(2, "0")} ENTRIES &nbsp;/&nbsp; SCROLL ↓
+          {String(ASSIGNMENTS.length).padStart(2, "0")}{" "}
+          {textContent.assignmentStream.entriesSuffix}
         </a>
       </div>
 
-      {/* Project List */}
+      {/* Assignment List */}
       <div
-        id="project-list"
+        id="assignment-list"
         className="divide-y divide-[#E8E4DC] border-t border-b border-[#E8E4DC]"
       >
-        {PROJECTS.map((project, index) => {
-          const isActive = project.id === activeProjectId;
+        {ASSIGNMENTS.map((assignment, index) => {
+          const isActive = assignment.id === activeAssignmentId;
 
           return (
             <Link
-              key={project.id}
-              to={`/projects/${project.id}`}
+              key={assignment.id}
+              to={`/assignments/${assignment.id}`}
               className="group flex w-full items-center justify-between gap-4 py-4 sm:py-5 text-left transition-colors hover:bg-[#F2EFE8]/60 px-1.5 -mx-1.5 rounded-lg"
             >
-              {/* Left: Thumbnail + Project Metadata */}
+              {/* Left: Thumbnail + Assignment Metadata */}
               <div className="flex items-center gap-4 min-w-0">
                 <div
                   className="h-14 w-14 sm:h-16 sm:w-16 shrink-0 overflow-hidden rounded-lg shadow-xs"
-                  style={{ backgroundColor: project.color }}
+                  style={{ backgroundColor: assignment.color }}
                 >
-                  <ProjectMotif index={index} />
+                  <AssignmentMotif index={index} />
                 </div>
 
                 <div className="min-w-0">
                   <p className="font-mono text-[10px] tracking-[0.14em] text-[#8E8882] uppercase">
-                    PROJECT {project.number}
+                    {assignment.youtubeId
+                      ? textContent.video.badge
+                      : `${textContent.assignmentStream.itemLabelPrefix} ${assignment.number}`}
                   </p>
                   <h3 className="mt-0.5 truncate text-base font-semibold text-[#1A1715] sm:text-[17px]">
-                    {project.title}
+                    {assignment.title}
                   </h3>
                   <p className="truncate text-xs text-[#6E6862] sm:text-[13px]">
-                    {project.category}
+                    {assignment.category}
                   </p>
                 </div>
               </div>
@@ -97,8 +99,8 @@ export function ProjectStream({
                   aria-hidden="true"
                   className="hidden sm:flex h-8 items-center gap-[2.5px]"
                 >
-                  {project.waveform.map((height, barIdx) => {
-                    const isHighlighted = barIdx < project.activeBarCount;
+                  {assignment.waveform.map((height, barIdx) => {
+                    const isHighlighted = barIdx < assignment.activeBarCount;
                     return (
                       <span
                         key={barIdx}
@@ -117,13 +119,13 @@ export function ProjectStream({
 
                 <span
                   aria-hidden="true"
-                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm transition-colors ${
+                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors ${
                     isActive
                       ? "bg-[#E85322] text-white"
                       : "bg-[#EFECE6] text-[#3A3531] group-hover:bg-[#E85322] group-hover:text-white"
                   }`}
                 >
-                  →
+                  <ArrowRight className="h-4 w-4" />
                 </span>
               </div>
             </Link>
