@@ -10,7 +10,7 @@ export interface Assignment01Step {
 }
 
 export const ASSIGNMENT_01_WIKI_INTRO = {
-  moduleTitle: "Bài 1: Máy tính và các thiết bị ngoại vi",
+  moduleTitle: "Thao tác cơ bản với tệp tin và thư mục",
   lead: "Bài tập này yêu cầu mô tả và chụp ảnh các thao tác với tệp tin và thư mục. Quá trình thực hiện được ghi lại trên máy tính sử dụng hệ điều hành Debian (một bản phân phối của GNU Linux) với trình quản lý tệp Dolphin trên Debian KDE.",
   sublead:
     "Dưới đây là 12 yêu cầu, mỗi yêu cầu được thực hiện theo một hay nhiều bước, mỗi bước bao gồm một ảnh chụp màn hình và theo sau là mô tả bước đó.",
@@ -19,12 +19,12 @@ export const ASSIGNMENT_01_WIKI_INTRO = {
 export const ASSIGNMENT_01_STEPS: Assignment01Step[] = [
   {
     number: 1,
-    title: "Mở tệp tin Explorer",
+    title: "Mở trình quản lý tệp tin",
     frames: [
       {
         image: "/images/assignments1/pic1.png",
         caption:
-          "Trên thanh menu nằm ngang ở dưới cùng màn hình desktop, click vào biểu tượng tập hồ sơ để mở Dolphin - Đây là tệp tin Manager trên Debian KDE.",
+          "Trên thanh menu nằm ngang ở dưới cùng màn hình desktop, click vào biểu tượng tập hồ sơ để mở Dolphin - Đây là trình quản lý tệp tin trên Debian KDE.",
       },
     ],
   },

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Maximize2, X } from "lucide-react";
 import { ASSIGNMENT_01_STEPS } from "../../data/assignment01";
 
 interface Assignment01SlideshowModalProps {
@@ -14,11 +14,17 @@ export function Assignment01SlideshowModal({
   onClose,
 }: Assignment01SlideshowModalProps) {
   const [stepIndex, setStepIndex] = useState(initialStepIndex);
+  const [fullscreenImage, setFullscreenImage] = useState<{
+    src: string;
+    alt: string;
+    caption: string;
+  } | null>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (open) {
       setStepIndex(initialStepIndex);
+      setFullscreenImage(null);
     }
   }, [open, initialStepIndex]);
 
@@ -30,6 +36,13 @@ export function Assignment01SlideshowModal({
     if (!open) return;
 
     function handleKeyDown(e: KeyboardEvent) {
+      if (fullscreenImage) {
+        if (e.key === "Escape") {
+          setFullscreenImage(null);
+        }
+        return;
+      }
+
       if (e.key === "Escape") {
         onClose();
       } else if (e.key === "ArrowRight") {
@@ -43,7 +56,7 @@ export function Assignment01SlideshowModal({
 
     document.addEventListener("keydown", handleKeyDown);
     return () => document.removeEventListener("keydown", handleKeyDown);
-  }, [open, onClose]);
+  }, [open, fullscreenImage, onClose]);
 
   if (!open) return null;
 
@@ -69,7 +82,7 @@ export function Assignment01SlideshowModal({
               BƯỚC {String(currentStep.number).padStart(2, "0")} / {totalSteps}
             </p>
             <h2 className="mt-1 truncate text-lg sm:text-xl font-bold tracking-tight text-[#1A1715]">
-              {currentStep.number}. {currentStep.title}
+              {currentStep.title}
             </h2>
           </div>
 
@@ -134,25 +147,92 @@ export function Assignment01SlideshowModal({
 
         {/* Scrollable Body: All images & guiding text for the current step */}
         <div ref={bodyRef} className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-5">
-          {currentStep.frames.map((frame, frameIdx) => (
-            <figure
-              key={frame.image}
-              className="overflow-hidden rounded-xl border border-[#E5E0D7] bg-[#FAF8F4]"
-            >
-              <div className="flex justify-center bg-[#181615]/5 p-2 sm:p-3">
-                <img
-                  src={frame.image}
-                  alt={`Bước ${currentStep.number}.${frameIdx + 1}: ${currentStep.title}`}
-                  className="max-h-[52vh] w-auto rounded-lg object-contain shadow-xs"
-                />
-              </div>
-              <figcaption className="border-t border-[#E8E4DC] bg-[#EFECE6]/70 px-4 py-3.5 sm:px-5 text-sm leading-relaxed text-[#1A1715]">
-                {frame.caption}
-              </figcaption>
-            </figure>
-          ))}
+          {currentStep.frames.map((frame, frameIdx) => {
+            const alt = `Bước ${currentStep.number}.${frameIdx + 1}: ${currentStep.title}`;
+            return (
+              <figure
+                key={frame.image}
+                className="overflow-hidden rounded-xl border border-[#E5E0D7] bg-[#FAF8F4]"
+              >
+                <div className="group relative flex justify-center bg-[#181615]/5 p-2 sm:p-3">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setFullscreenImage({
+                        src: frame.image,
+                        alt,
+                        caption: frame.caption,
+                      })
+                    }
+                    aria-label={`Xem toàn màn hình ${alt}`}
+                    className="relative cursor-zoom-in focus:outline-none"
+                  >
+                    <img
+                      src={frame.image}
+                      alt={alt}
+                      className="max-h-[52vh] w-auto rounded-lg object-contain shadow-xs transition-transform duration-200 group-hover:scale-[1.01]"
+                    />
+                    <span className="pointer-events-none absolute right-2.5 top-2.5 inline-flex items-center gap-1 rounded-full bg-black/65 px-2.5 py-1 font-mono text-[10px] text-white opacity-85 transition-opacity group-hover:opacity-100">
+                      <Maximize2 className="h-3 w-3" aria-hidden="true" />
+                      <span>Toàn màn hình</span>
+                    </span>
+                  </button>
+                </div>
+                <figcaption className="border-t border-[#E8E4DC] bg-[#EFECE6]/70 px-4 py-3.5 sm:px-5 text-sm leading-relaxed text-[#1A1715]">
+                  {frame.caption}
+                </figcaption>
+              </figure>
+            );
+          })}
         </div>
       </div>
+
+      {/* Fullscreen Image Lightbox */}
+      {fullscreenImage && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={fullscreenImage.alt}
+          className="fixed inset-0 z-[60] flex flex-col bg-black/92 backdrop-blur-xs"
+          onClick={(e) => {
+            e.stopPropagation();
+            setFullscreenImage(null);
+          }}
+        >
+          <div
+            className="flex items-center justify-between gap-4 border-b border-white/10 bg-[#181615]/95 px-4 py-3 text-white sm:px-6"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <p className="truncate text-xs sm:text-sm font-medium text-[#E9E4DC]">
+              {fullscreenImage.alt}
+            </p>
+            <button
+              type="button"
+              onClick={() => setFullscreenImage(null)}
+              aria-label="Đóng chế độ toàn màn hình"
+              className="rounded-full bg-white/10 p-1.5 text-white hover:bg-[#E85322] transition-colors cursor-pointer shrink-0"
+            >
+              <X className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </div>
+
+          <div className="flex flex-1 items-center justify-center p-4 sm:p-6">
+            <img
+              src={fullscreenImage.src}
+              alt={fullscreenImage.alt}
+              onClick={(e) => e.stopPropagation()}
+              className="max-h-[80vh] max-w-full rounded-lg object-contain shadow-2xl"
+            />
+          </div>
+
+          <div
+            className="border-t border-white/10 bg-[#181615]/95 px-5 py-3 text-center text-xs sm:text-sm text-[#D8D3CC]"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {fullscreenImage.caption}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

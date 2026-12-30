@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router";
-import { ChevronDown, Menu, X } from "lucide-react";
+import { ChevronDown, Image as ImageIcon, Menu, X } from "lucide-react";
 import { ASSIGNMENT_DROPDOWN_ITEMS } from "../data/portfolio";
 import { textContent } from "../constants";
 
@@ -107,7 +107,7 @@ export function Navbar() {
               <div
                 role="menu"
                 aria-label={textContent.menu.assignmentsMenuAriaLabel}
-                className="absolute left-1/2 mt-2 w-72 -translate-x-1/2 rounded-xl border border-white/10 bg-[#1F1C1A] p-1.5 shadow-2xl ring-1 ring-black/40"
+                className="absolute left-1/2 mt-2 w-[28rem] max-w-[92vw] -translate-x-1/2 rounded-xl border border-white/10 bg-[#1F1C1A] p-1.5 shadow-2xl ring-1 ring-black/40"
               >
                 {ASSIGNMENT_DROPDOWN_ITEMS.map((item) => {
                   const isCurrent = pathname === `/assignments/${item.id}`;
@@ -117,7 +117,7 @@ export function Navbar() {
                       role="menuitem"
                       to={`/assignments/${item.id}`}
                       onClick={() => setDropdownOpen(false)}
-                      className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left transition-colors group ${
+                      className={`flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2 text-left transition-colors group ${
                         isCurrent
                           ? "bg-white/[0.09]"
                           : "hover:bg-white/[0.07]"
@@ -129,15 +129,23 @@ export function Navbar() {
                           style={{ backgroundColor: item.color }}
                         />
                         <div className="min-w-0">
-                          <p
-                            className={`truncate text-xs font-medium ${
-                              isCurrent
-                                ? "text-[#E66B43]"
-                                : "text-[#F5F2EB] group-hover:text-white"
-                            }`}
-                          >
-                            {item.title}
-                          </p>
+                          <div className="flex flex-wrap items-center gap-2">
+                            <p
+                              className={`text-xs font-medium leading-snug ${
+                                isCurrent
+                                  ? "text-[#E66B43]"
+                                  : "text-[#F5F2EB] group-hover:text-white"
+                              }`}
+                            >
+                              {item.title}
+                            </p>
+                            {item.streamNote && (
+                              <span className="inline-flex items-center gap-1 rounded-full border border-[#E85322]/35 bg-[#E85322]/20 px-2 py-0.5 font-mono text-[9px] font-medium tracking-[0.06em] text-[#F38C6B] uppercase">
+                                <ImageIcon className="h-2.5 w-2.5" aria-hidden="true" />
+                                <span>{item.streamNote}</span>
+                              </span>
+                            )}
+                          </div>
                           <p className="truncate text-[11px] text-[#9A948D]">
                             {item.category}
                           </p>
@@ -237,12 +245,18 @@ export function Navbar() {
                     onClick={() => setMobileMenuOpen(false)}
                     className="flex w-full items-center justify-between rounded-md px-3 py-2 text-left text-xs text-[#D8D3CC] hover:bg-white/[0.06]"
                   >
-                    <span className="flex items-center gap-2">
+                    <span className="flex flex-wrap items-center gap-2">
                       <span
-                        className="h-2 w-2 rounded-full"
+                        className="h-2 w-2 rounded-full shrink-0"
                         style={{ backgroundColor: item.color }}
                       />
                       <span className="font-medium text-[#F5F2EB]">{item.title}</span>
+                      {item.streamNote && (
+                        <span className="inline-flex items-center gap-1 rounded-full border border-[#E85322]/35 bg-[#E85322]/20 px-1.5 py-0.5 font-mono text-[9px] text-[#F38C6B] uppercase">
+                          <ImageIcon className="h-2.5 w-2.5" aria-hidden="true" />
+                          <span>{item.streamNote}</span>
+                        </span>
+                      )}
                       <span className="text-[#8E8882]">· {item.category}</span>
                     </span>
                     <span className="font-mono text-[10px] text-[#7D7770]">

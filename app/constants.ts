@@ -56,9 +56,9 @@ export const textContent = {
     portfolioPurpose: {
       eyebrow: "02  /  VÌ SAO CÓ TRANG NÀY?",
       heading: "Mục đích portfolio",
-      highlight: "Ghi lại hành trình tôi phát triển qua từng bài tập",
+      highlight: "Ghi lại hành trình học tập",
       description:
-        "Mỗi video và bài tập ở đây là một dấu mốc nhỏ - Cách tôi thử nghiệm với công cụ mới, thực hiện nhiệm vụ được giao, nhìn lại xem mình đã học được gì và tiến bộ ra sao.",
+        "Mỗi video và bài tập ở đây là một dấu mốc nhỏ - Cách tôi thử nghiệm với công cụ mới, thực hiện nhiệm vụ được giao, và nhìn lại xem mình đã học được gì cũng như tiến bộ ra sao.",
       courseLabel: "HỌC PHẦN",
       courseName: "Nhập môn công nghệ số và ứng dụng trí tuệ nhân tạo",
     },
@@ -98,7 +98,7 @@ export const textContent = {
 
   assignment1: {
     title: "Thao tác cơ bản với tệp tin và thư mục",
-    category: "Mục 1.4 · Quản lý tệp tin",
+    category: "BÀI 1. MÁY TÍNH VÀ CÁC THIẾT BỊ NGOAI VI",
     year: "2026",
     pdfPreviewUrl:
       "https://drive.google.com/file/d/1FS8GVIsdHi5ORT9glkYCFEhS5YuiQYBA/preview",
@@ -112,7 +112,7 @@ export const textContent = {
 
   assignment2: {
     title: "Tìm kiếm và đánh giá thông tin học thuật",
-    category: "Mục 2.4 · Thông tin học thuật",
+    category: "BÀI 2. KHAI THÁC DỮ LIỆU VÀ THÔNG TIN",
     year: "2026",
     summary:
       "Trình bày kết quả tìm kiếm học thuật bằng các toán tử nâng cao và bảng đánh giá nguồn tin đã thực hiện.",
@@ -122,7 +122,7 @@ export const textContent = {
 
   assignment3: {
     title: "Viết Prompt hiệu quả cho các tác vụ học tập",
-    category: "Mục 3.4 · Kỹ thuật Prompt",
+    category: "BÀI 3. TỔNG QUAN VỀ TRÍ TUỆ NHÂN TẠO",
     year: "2026",
     summary:
       "Trình bày sự so sánh giữa Prompt ban đầu và Prompt cải tiến cùng kết quả đầu ra từ AI.",
@@ -132,7 +132,7 @@ export const textContent = {
 
   assignment4: {
     title: "Sử dụng công cụ hợp tác trực tuyến cho dự án nhóm",
-    category: "Mục 4.4 · Hợp tác trực tuyến",
+    category: "BÀI 4. GIAO TIẾP VÀ HỢP TÁC TRONG MÔI TRƯỜNG SỐ",
     year: "2026",
     summary:
       "Trình bày minh chứng về việc sử dụng công cụ quản lý dự án nhóm và cách thức phối hợp trực tuyến.",
@@ -142,7 +142,7 @@ export const textContent = {
 
   assignment5: {
     title: "Sử dụng AI tạo sinh để hỗ trợ sáng tạo nội dung",
-    category: "Mục 5.4 · AI tạo sinh",
+    category: "BÀI 5. SÁNG TẠO NỘI DUNG SỐ",
     year: "2026",
     streamNote: "Infographic",
     summary:
@@ -153,7 +153,7 @@ export const textContent = {
 
   assignment6: {
     title: "Sử dụng AI có trách nhiệm trong học tập và nghiên cứu",
-    category: "Mục 6.4 · Đạo đức AI",
+    category: "BÀI 6. AN TOÀN VÀ LIÊM CHÍNH HỌC THUẬT TRONG MÔI TRƯỜNG SỐ",
     year: "2026",
     summary:
       "Trình bày bộ nguyên tắc cá nhân về sử dụng AI có trách nhiệm dựa trên các nghiên cứu đã thực hiện.",
@@ -163,7 +163,7 @@ export const textContent = {
 
   assignment7: {
     title: "Phân tích tài liệu với trợ lý nghiên cứu AI",
-    category: "Bài 7A.4 · AI trong KHTN & KT-CN",
+    category: "BÀI 7. AI TRONG KHOA HỌC TỰ NHIÊN VÀ KỸ THUẬT - CÔNG NGHỆ",
     year: "2026",
     summary:
       "Phân tích tài liệu chuyên ngành trong Khoa học tự nhiên & Kỹ thuật - Công nghệ với sự hỗ trợ của trợ lý nghiên cứu AI.",
@@ -174,8 +174,8 @@ export const textContent = {
   video: {
     badge: "VIDEO",
     navLabel: "Video",
-    title: "YouTube video",
-    category: "Video & exposition",
+    title: "Hành trình khám phá AI và Công nghệ số trong lĩnh vực chuyên ngành",
+    category: "VIDEO BÀI TẬP NHÓM GIỮA KỲ",
     year: "2026",
     youtubeId: "x8b5ZPdh81E",
     summary:
@@ -199,7 +199,7 @@ export const textContent = {
     linkAssignment2: "Bài tập 02",
     linkAssignment3: "Bài tập 03",
     linkAssignment4: "Bài tập 04",
-    linkAssignment5: "Bài tập 05",
+    linkAssignment5: "Bài tập 05 (Infographic)",
     linkAssignment6: "Bài tập 06",
     linkAssignment7: "Bài tập 07",
     linkVideo: "Video",
