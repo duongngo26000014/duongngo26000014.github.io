@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { ExternalLink, X } from "lucide-react";
+import { ExternalLink, FileText, X } from "lucide-react";
 
 interface PdfPreviewModalProps {
   open: boolean;
@@ -27,6 +27,8 @@ export function PdfPreviewModal({
 
   if (!open) return null;
 
+  const hasUrl = Boolean(previewUrl.trim());
+
   return (
     <div
       role="dialog"
@@ -51,15 +53,17 @@ export function PdfPreviewModal({
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
-            <a
-              href={externalUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-md border border-[#DFDAD0] bg-[#FAF8F4] px-3 py-1.5 text-xs font-medium text-[#1A1715] hover:bg-white transition-colors"
-            >
-              <span className="hidden sm:inline">Mở trên Drive</span>
-              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-            </a>
+            {externalUrl && (
+              <a
+                href={externalUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-md border border-[#DFDAD0] bg-[#FAF8F4] px-3 py-1.5 text-xs font-medium text-[#1A1715] hover:bg-white transition-colors"
+              >
+                <span className="hidden sm:inline">Mở trên Drive</span>
+                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            )}
 
             <button
               type="button"
@@ -72,15 +76,37 @@ export function PdfPreviewModal({
           </div>
         </div>
 
-        {/* Embedded Google Drive PDF */}
-        <div className="flex-1 bg-[#181615]">
-          <iframe
-            src={previewUrl}
-            title={title}
-            className="h-full w-full border-0"
-            allow="autoplay"
-          />
-        </div>
+        {/* Embedded Google Drive PDF or Empty Placeholder */}
+        {hasUrl ? (
+          <div className="flex-1 bg-[#181615]">
+            <iframe
+              src={previewUrl}
+              title={title}
+              className="h-full w-full border-0"
+              allow="autoplay"
+            />
+          </div>
+        ) : (
+          <div className="flex flex-1 flex-col items-center justify-center p-8 text-center">
+            <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#EFECE6] text-[#C85A32]">
+              <FileText className="h-6 w-6" aria-hidden="true" />
+            </span>
+            <h3 className="mt-4 text-base font-semibold text-[#1A1715]">
+              Chưa có liên kết Google Drive PDF
+            </h3>
+            <p className="mt-1.5 max-w-md text-xs sm:text-sm leading-relaxed text-[#5E5852]">
+              Khi tải xong tệp PDF lên Google Drive, hãy dán đường dẫn{" "}
+              <code className="rounded bg-[#EFECE6] px-1.5 py-0.5 font-mono text-xs text-[#A84824]">
+                /preview
+              </code>{" "}
+              và{" "}
+              <code className="rounded bg-[#EFECE6] px-1.5 py-0.5 font-mono text-xs text-[#A84824]">
+                /view
+              </code>{" "}
+              vào <code className="font-mono text-xs">constants.ts</code>.
+            </p>
+          </div>
+        )}
       </div>
     </div>
   );

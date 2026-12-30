@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { ArrowUp, ArrowUpRight } from "lucide-react";
+import { ArrowUp, ArrowUpRight, ShieldCheck } from "lucide-react";
 import { ASSIGNMENTS } from "../data/portfolio";
 import { textContent } from "../constants";
 
@@ -167,10 +167,15 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Bottom bar: Copyright + Made with React */}
+        {/* Bottom bar: Copyright + Privacy notice */}
         <div className="mt-8 flex flex-col gap-3 border-t border-white/[0.08] pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="font-mono text-[11px] tracking-[0.06em] text-[#8E8882]">
             {textContent.footer.copyrightText}
+          </p>
+
+          <p className="inline-flex items-center gap-1.5 text-xs text-[#9A948D]">
+            <ShieldCheck className="h-3.5 w-3.5 text-[#E85322] shrink-0" aria-hidden="true" />
+            <span>{textContent.footer.privacyNotice}</span>
           </p>
         </div>
       </div>

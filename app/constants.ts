@@ -114,6 +114,10 @@ export const textContent = {
     title: "Tìm kiếm và đánh giá thông tin học thuật",
     category: "BÀI 2. KHAI THÁC DỮ LIỆU VÀ THÔNG TIN",
     year: "2026",
+    pdfPreviewUrl:
+      "https://drive.google.com/file/d/1WZ-uLlQG-1aXD3iF9DMjhN_8KZwrzxfE/preview",
+    pdfExternalUrl:
+      "https://drive.google.com/file/d/1WZ-uLlQG-1aXD3iF9DMjhN_8KZwrzxfE/view?usp=drive_link",
     summary:
       "Trình bày kết quả tìm kiếm học thuật bằng các toán tử nâng cao và bảng đánh giá nguồn tin đã thực hiện.",
     deliverablesText:
@@ -209,6 +213,7 @@ export const textContent = {
     githubUrl: "https://github.com/duongngo26000014",
     githubHandleLabel: "github.com/duongngo26000014",
     copyrightText: "© 2026 Ngô Quang Dương. All rights reserved.",
+    privacyNotice: "Trang web này không sử dụng cookie và không theo dõi người dùng.",
   },
 
   scrollToTop: {

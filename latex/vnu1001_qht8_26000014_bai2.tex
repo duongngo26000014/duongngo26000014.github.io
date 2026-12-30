@@ -1,0 +1,260 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage[a4paper,margin=2.2cm,top=2.4cm,bottom=2.5cm]{geometry}
+
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{mathpazo}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{listings}
+\usepackage{hyperref}
+
+% Bang mau hoc thuat (tuong dong voi phong cach bao cao Bai tap 1)
+\definecolor{AccentBlue}{HTML}{1D88B8}
+\definecolor{AccentWarm}{HTML}{C85A32}
+\definecolor{SoftBg}{HTML}{F7F6F2}
+\definecolor{CodeBg}{HTML}{181615}
+\definecolor{CodeText}{HTML}{F3EFEA}
+\definecolor{MutedText}{HTML}{5E5852}
+\definecolor{RuleGray}{HTML}{D9D4CB}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=AccentBlue,
+  urlcolor=AccentBlue,
+  pdftitle={Tìm kiếm và đánh giá thông tin học thuật},
+  pdfauthor={Ngô Quang Dương}
+}
+
+% Header & Footer
+\setlength{\headheight}{22pt}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{RuleGray}\leaders\hrule height \headrulewidth\hfill}}
+
+% Tieu de muc
+\titleformat{\section}
+  {\large\bfseries\color{AccentBlue}}
+  {\thesection.}{0.6em}{}
+\titleformat{\subsection}
+  {\normalsize\bfseries\color{black}}
+  {\thesubsection.}{0.5em}{}
+
+% Khoi ma truy van
+\lstset{
+  basicstyle=\ttfamily\footnotesize\color{CodeText},
+  backgroundcolor=\color{CodeBg},
+  breaklines=true,
+  breakatwhitespace=false,
+  frame=single,
+  rulecolor=\color{CodeBg},
+  framesep=6pt,
+  xleftmargin=4pt,
+  xrightmargin=4pt,
+  showstringspaces=false
+}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\begin{document}
+
+% Trang tieu de gon gang
+\begin{flushleft}
+  {\small\bfseries\color{AccentBlue} BÀI 2: KHAI THÁC DỮ LIỆU VÀ THÔNG TIN}\\[4pt]
+  {\LARGE\bfseries Bài tập 2: Tìm kiếm và đánh giá thông tin học thuật}\\[8pt]
+  {\small\color{MutedText}
+    \textbf{Sinh viên:} Ngô Quang Dương \quad|\quad
+    \textbf{Mã SV:} 26000014 \quad|\quad
+    \textbf{Ngành:} Toán học (Khóa 71)\\
+    \textbf{Đơn vị:} Khoa Toán - Cơ - Tin học, Trường Đại học Khoa học Tự nhiên Hà Nội\\
+    \textbf{Học phần:} Nhập môn công nghệ số và ứng dụng trí tuệ nhân tạo
+  }
+\end{flushleft}
+
+\vspace{4pt}
+{\color{AccentBlue}\hrule height 1.2pt}
+\vspace{12pt}
+
+% ============================================================================
+\section{Chủ đề và phạm vi nghiên cứu}
+% ============================================================================
+
+\textbf{Chủ đề lựa chọn:} \textit{``Các xu hướng nghiên cứu trong lĩnh vực Giải Tích Hình Học (Geometric Analysis) trong 5 năm trở lại đây trên thế giới (2021--2026).''}
+
+\vspace{6pt}
+Chủ đề gắn trực tiếp với ngành Toán học, nằm ở giao điểm của bộ môn Giải tích và bộ môn Phương trình vi phân -- Hệ động lực tại Khoa Toán - Cơ - Tin học (ĐHKHTN Hà Nội). Phạm vi tìm kiếm được giới hạn trong giai đoạn 2021--2026, tập trung vào bốn hướng mũi nhọn:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item Dòng Ricci (Ricci flow) và cấu trúc điểm kỳ dị;
+  \item Siêu mặt cực tiểu (minimal hypersurfaces) và lý thuyết biến phân;
+  \item Độ cong vô hướng (scalar curvature) và bất đẳng thức hình học;
+  \item Hình học phổ (spectral geometry) và phương trình Monge--Ampère.
+\end{itemize}
+
+Tổng số tài liệu thu thập gồm \textbf{12 tài liệu tham khảo} (8 bài báo khoa học trên tạp chí Q1 hàng đầu, 1 tiền ấn phẩm trên arXiv và 3 sách chuyên khảo từ AMS và Cambridge University Press), khai thác từ \textbf{5 nhóm nguồn} (đầy đủ 4 nhóm nguồn bắt buộc và bổ sung thêm kho lưu trữ tiền ấn phẩm \& cơ sở dữ liệu chuyên ngành).
+
+% ============================================================================
+\section{Chiến lược tìm kiếm và toán tử nâng cao}
+% ============================================================================
+
+\subsection{Bước khởi đầu: Định vị xu hướng nghiên cứu}
+Trước khi đặt truy vấn từ khóa trên các công cụ tìm kiếm, quá trình khảo sát xu hướng được thực hiện thông qua các hệ thống chỉ mục và đồ thị trích dẫn chuyên ngành Toán học. Công việc tìm kiếm này được thực hiện bởi AI:
+\begin{enumerate}[leftmargin=1.5em,itemsep=4pt]
+  \item \textbf{zbMATH Open \& MathSciNet (MSC 2020: 53Cxx, 53E20, 58Jxx):} Khảo sát phân loại chuyên ngành và các bài tổng quan (survey / ICM talks) giai đoạn 2021--2026 để nhận diện những bài toán mở vừa được giải quyết (luồng Ricci \& kỳ dị, giả thuyết Bernstein ổn định trong $\mathbb{R}^{4}$, giả thuyết Yau về mặt cực tiểu, độ cong vô hướng dương).
+  \item \textbf{Semantic Scholar \& OpenAlex (Đồ thị trích dẫn):} Phân tích mạng lưới đồng trích dẫn (co-citation) và tốc độ tăng trích dẫn từ các bài đăng \textit{Annals of Mathematics} và \textit{Acta Mathematica} nhằm trích xuất bộ từ khóa chuẩn xác gồm: \textit{Geometric Analysis}, \textit{Ricci flow}, \textit{minimal hypersurfaces}, \textit{scalar curvature}, \textit{mean curvature flow}, \textit{Monge--Ampère}, và \textit{Spectral Geometry}.
+\end{enumerate}
+
+\subsection{Bước tiếp theo: Sử dụng truy vấn tìm kiếm nâng cao cho từng nguồn}
+Áp dụng đầy đủ bộ từ khóa đã định vị cùng các toán tử tìm kiếm nâng cao (\texttt{OR}, \texttt{site:}, \texttt{after:YYYY-MM-DD}, \texttt{before:YYYY-MM-DD}) trên 5 nhóm nguồn:
+
+\begin{enumerate}[leftmargin=1.5em,itemsep=6pt]
+  \item \textbf{Cơ sở dữ liệu học thuật (Google Scholar):}
+\begin{lstlisting}
+("Geometric Analysis" OR "Ricci flow" OR "minimal hypersurfaces" OR "scalar curvature" OR "mean curvature flow" OR "Monge-Ampere" OR "Spectral Geometry") after:2021-01-01 before:2026-12-31
+\end{lstlisting}
+
+  \item \textbf{Tạp chí chuyên ngành (Annals / Acta / JEMS):}
+\begin{lstlisting}
+(site:annals.math.princeton.edu OR site:ems.press) ("Geometric Analysis" OR "Ricci flow" OR "minimal hypersurfaces" OR "scalar curvature" OR "mean curvature flow" OR "Monge-Ampere" OR "Spectral Geometry") after:2022-01-01 before:2026-12-31
+\end{lstlisting}
+
+  \item \textbf{Sách chuyên khảo (AMS / Cambridge University Press):}
+\begin{lstlisting}
+("Graduate Studies in Mathematics" OR "Cambridge University Press") ("Geometric Analysis" OR "Ricci flow" OR "minimal hypersurfaces" OR "scalar curvature" OR "mean curvature flow" OR "Monge-Ampere" OR "Spectral Geometry") after:2023-01-01 before:2026-12-31
+\end{lstlisting}
+
+  \item \textbf{Nguồn mở (Springer Open / Inventiones Open Access):}
+\begin{lstlisting}
+("Geometric Analysis" OR "Ricci flow" OR "minimal hypersurfaces" OR "scalar curvature" OR "mean curvature flow" OR "Monge-Ampere" OR "Spectral Geometry") "Open Access" after:2023-01-01 before:2026-12-31
+\end{lstlisting}
+
+  \item \textbf{Nguồn bổ sung ngoài yêu cầu (arXiv / zbMATH):}
+\begin{lstlisting}
+site:arxiv.org "math.DG" ("Geometric Analysis" OR "Ricci flow" OR "minimal hypersurfaces" OR "scalar curvature" OR "mean curvature flow" OR "Monge-Ampere" OR "Spectral Geometry") after:2023-01-01 before:2026-12-31
+\end{lstlisting}
+\end{enumerate}
+
+\noindent\textbf{Lưu ý:} Các bài báo nghiên cứu và tài liệu tham khảo đều được chọn lọc thủ công từ trang kết quả tìm kiếm của từng nguồn.
+
+% ============================================================================
+\section{Phân tích ưu -- nhược điểm từng loại nguồn}
+% ============================================================================
+
+\begin{tabularx}{\textwidth}{@{} >{\bfseries}p{3.1cm} c p{2.7cm} Y Y @{}}
+\toprule
+Loại nguồn & SL & Độ tin cậy & Ưu điểm & Nhược điểm \& Lưu ý \\
+\midrule
+Cơ sở dữ liệu học thuật & 02 & Khá -- Rất tin cậy &
+  Độ phủ rộng, dễ lọc theo khoảng thời gian và thống kê nhanh trích dẫn. &
+  Có thể lẫn bản nháp chưa bình duyệt; cần đối chiếu qua DOI hoặc trang tạp chí. \\[4pt]
+Tạp chí chuyên ngành & 03 & Tin cậy tuyệt đối &
+  Quy trình phản biện hàng đầu thế giới (\textit{Annals}, \textit{Acta}, \textit{JEMS}); dữ liệu trích dẫn chuẩn xác. &
+  Thời gian từ khi có kết quả đến khi in chính thức chậm hơn tiền ấn phẩm 1--2 năm. \\[4pt]
+Sách chuyên khảo & 03 & Rất tin cậy &
+  Hệ thống hóa đầy đủ chứng minh, ngữ cảnh và liên hệ liên ngành. &
+  Ít cập nhật các kết quả rời rạc mới công bố trong vài tháng gần nhất. \\[4pt]
+Nguồn mở (Open Access) & 02 & Tin cậy khi là OA bình duyệt &
+  Truy cập toàn văn miễn phí, thuận tiện kiểm chứng từng bổ đề. &
+  Cần kiểm tra rõ tạp chí chủ quản và giấy phép Open Access để tránh nguồn kém chất lượng. \\[4pt]
+Kho tiền ấn phẩm \& CSDL bổ sung & 02 & Rất cập nhật, cần theo dõi bình duyệt &
+  Cập nhật xu hướng theo thời gian thực (\texttt{arXiv math.DG}) và đối chiếu bình duyệt qua zbMATH. &
+  Bản tiền ấn phẩm trên arXiv chưa hoàn tất phản biện nên có thể còn chỉnh sửa kỹ thuật. \\
+\bottomrule
+\end{tabularx}
+
+% ============================================================================
+\section{Bảng tổng hợp đánh giá độ tin cậy theo 5 tiêu chí}
+% ============================================================================
+
+Mỗi tài liệu được đánh giá chi tiết theo 5 tiêu chí: (1) Tác giả, (2) Cơ quan xuất bản, (3) Phương pháp nghiên cứu, (4) Trích dẫn \& Ảnh hưởng, và (5) Tính cập nhật.
+
+\begin{longtable}{@{} p{0.7cm} p{4.2cm} p{3.0cm} p{6.8cm} @{}}
+\toprule
+\textbf{STT} & \textbf{Tài liệu \& Nguồn} & \textbf{Tác giả \& NXB} & \textbf{Phương pháp, Ảnh hưởng \& Tính cập nhật} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{STT} & \textbf{Tài liệu \& Nguồn} & \textbf{Tác giả \& NXB} & \textbf{Phương pháp, Ảnh hưởng \& Tính cập nhật} \\
+\midrule
+\endhead
+
+{[01]} & Bamler \& Kleiner (2022) \newline \textit{\scriptsize CSDL học thuật} &
+R.~H.~Bamler (UC Berkeley) \& B.~Kleiner (NYU); \textit{Acta Mathematica}. &
+\textbf{PP:} Giải tích hình học chặt chẽ qua điểm kỳ dị Ricci. \textbf{Ảnh hưởng:} Nền tảng cho nghiên cứu Ricci flow 2022--2026. \textbf{Cập nhật:} 2022. \\[4pt]
+
+{[02]} & Chodosh \& Li (2024a) \newline \textit{\scriptsize CSDL học thuật} &
+O.~Chodosh (Stanford) \& C.~Li (NYU); \textit{Annals of Mathematics}. &
+\textbf{PP:} Kỹ thuật $\mu$-bubbles và lý thuyết độ đo hình học. \textbf{Ảnh hưởng:} Giải quyết bài toán mở về độ cong vô hướng dương. \textbf{Cập nhật:} 2024. \\[4pt]
+
+{[03]} & Chodosh \& Li (2024b) \newline \textit{\scriptsize Tạp chí chuyên ngành} &
+O.~Chodosh \& C.~Li; \textit{Acta Mathematica}. &
+\textbf{PP:} Phân tích ổn định biến phân trên siêu mặt cực tiểu. \textbf{Ảnh hưởng:} Giải quyết giả thuyết Bernstein ổn định trong $\mathbb{R}^{4}$. \textbf{Cập nhật:} 2024. \\[4pt]
+
+{[04]} & Choi \& Haslhofer (2025) \newline \textit{\scriptsize Tạp chí chuyên ngành} &
+B.~Choi (POSTECH) \& R.~Haslhofer (Toronto); \textit{JEMS}. &
+\textbf{PP:} Nghiệm yếu và giới hạn Gromov--Hausdorff cho dòng Ricci. \textbf{Ảnh hưởng:} Mở rộng khung hội tụ không gian Ricci. \textbf{Cập nhật:} 2025. \\[4pt]
+
+{[05]} & Song (2023) \newline \textit{\scriptsize Tạp chí chuyên ngành} &
+A.~Song (Caltech); \textit{Annals of Mathematics}. &
+\textbf{PP:} Lý thuyết min-max Almgren--Pitts trên đa tạp đóng. \textbf{Ảnh hưởng:} Chứng minh tồn tại vô hạn siêu mặt cực tiểu trơn. \textbf{Cập nhật:} 2023. \\[4pt]
+
+{[06]} & Le (2024) \newline \textit{\scriptsize Sách chuyên khảo} &
+Nam Q.~Le (Indiana Univ.); AMS (\textit{GSM} Vol.~240). &
+\textbf{PP:} Hệ thống hóa chính quy và nguyên lý cực đại cho Monge--Ampère. \textbf{Ảnh hưởng:} Tài liệu chuẩn bậc cao học. \textbf{Cập nhật:} 2024. \\[4pt]
+
+{[07]} & Paternain et al. (2023) \newline \textit{\scriptsize Sách chuyên khảo} &
+G.~P.~Paternain, M.~Salo \& G.~Uhlmann; Cambridge Univ. Press. &
+\textbf{PP:} Biến đổi X-quang trắc địa và phân tích trên đa tạp Riemann. \textbf{Ảnh hưởng:} Chuẩn mực về bài toán ngược hình học. \textbf{Cập nhật:} 2023. \\[4pt]
+
+{[08]} & Levitin et al. (2023) \newline \textit{\scriptsize Sách chuyên khảo} &
+M.~Levitin, D.~Mangoubi \& I.~Polterovich; AMS (\textit{GSM} Vol.~237). &
+\textbf{PP:} Phổ toán tử Laplace--Beltrami và bất đẳng thức đẳng chu. \textbf{Ảnh hưởng:} Kết nối cổ điển với tiến bộ hiện đại. \textbf{Cập nhật:} 2023. \\[4pt]
+
+{[09]} & Chodosh et al. (2024) \newline \textit{\scriptsize Nguồn mở (Open Access)} &
+O.~Chodosh, J.~M.~Daniels-Holgate \& F.~Schulze; \textit{Invent. Math.} &
+\textbf{PP:} Phân tích kỳ dị hình nón trong dòng độ cong trung bình. \textbf{Ảnh hưởng:} Công bố mở toàn văn, thuận tiện đối chiếu. \textbf{Cập nhật:} 2024. \\[4pt]
+
+{[10]} & Aiex et al. (2024) \newline \textit{\scriptsize Nguồn mở (Open Access)} &
+N.~S.~Aiex, S.~McCurdy \& P.~Minter; \textit{J. Geom. Anal.} &
+\textbf{PP:} Ước lượng định lượng tập kỳ dị với chỉ số Morse bị chặn. \textbf{Ảnh hưởng:} Cung cấp công cụ định lượng mới. \textbf{Cập nhật:} 2024. \\[4pt]
+
+{[11]} & Bamler \& Kleiner (2024) \newline \textit{\scriptsize Tiền ấn phẩm (arXiv)} &
+R.~H.~Bamler \& B.~Kleiner; \texttt{arXiv:2312.02106}. &
+\textbf{PP:} Phân tích tính bội một (multiplicity one) cho dòng độ cong trung bình. \textbf{Ảnh hưởng:} Tiền ấn phẩm đột phá, cần theo dõi phản biện. \textbf{Cập nhật:} 2024. \\[4pt]
+
+{[12]} & Brendle (2023) \newline \textit{\scriptsize CSDL zbMATH / CPAM} &
+S.~Brendle (Columbia Univ.); \textit{CPAM} (Zbl 1525.53048). &
+\textbf{PP:} Vận chuyển tối ưu (ABP) cho bất đẳng thức Sobolev. \textbf{Ảnh hưởng:} Đạt hằng số tối ưu sắc nét. \textbf{Cập nhật:} 2023. \\
+
+\bottomrule
+\end{longtable}
+
+% ============================================================================
+\section{Danh mục tài liệu tham khảo (Định dạng APA)}
+% ============================================================================
+
+\begin{enumerate}[label={[\arabic*]},leftmargin=2.2em,itemsep=4pt]
+  \item Bamler, R.~H., \& Kleiner, B. (2022). Uniqueness and stability of Ricci flow through singularities. \textit{Acta Mathematica}, 228(1), 1--215.
+  \item Chodosh, O., \& Li, C. (2024a). Generalized soap bubbles and the topology of manifolds with positive scalar curvature. \textit{Annals of Mathematics}, 199(2), 707--740.
+  \item Chodosh, O., \& Li, C. (2024b). Stable minimal hypersurfaces in $\mathbb{R}^{4}$. \textit{Acta Mathematica}, 233(1), 1--31.
+  \item Choi, B., \& Haslhofer, R. (2025). Ricci limit flows and weak solutions. \textit{Journal of the European Mathematical Society}, 27(12), 5155--5171.
+  \item Song, A. (2023). Existence of infinitely many minimal hypersurfaces in closed manifolds. \textit{Annals of Mathematics}, 197(3), 859--895.
+  \item Le, N.~Q. (2024). \textit{Analysis of Monge--Ampère Equations} (Graduate Studies in Mathematics, Vol.~240). American Mathematical Society.
+  \item Paternain, G.~P., Salo, M., \& Uhlmann, G. (2023). \textit{Geometric Inverse Problems}. Cambridge University Press.
+  \item Levitin, M., Mangoubi, D., \& Polterovich, I. (2023). \textit{Topics in Spectral Geometry} (Graduate Studies in Mathematics, Vol.~237). American Mathematical Society.
+  \item Chodosh, O., Daniels-Holgate, J.~M., \& Schulze, F. (2024). Mean curvature flow from conical singularities. \textit{Inventiones Mathematicae}, 238, 1041--1066.
+  \item Aiex, N.~S., McCurdy, S., \& Minter, P. (2024). Quantitative estimates on the singular set of minimal hypersurfaces with bounded index. \textit{The Journal of Geometric Analysis}, 34, Article 372.
+  \item Bamler, R.~H., \& Kleiner, B. (2024). On the multiplicity one conjecture for mean curvature flows of surfaces. \texttt{arXiv:2312.02106 [math.DG]}.
+  \item Brendle, S. (2023). Sobolev inequalities in manifolds with nonnegative curvature. \textit{Communications on Pure and Applied Mathematics}, 76(9), 2192--2218.
+\end{enumerate}
+
+\end{document}
