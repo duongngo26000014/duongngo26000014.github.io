@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Image as ImageIcon } from "lucide-react";
 import { ASSIGNMENTS } from "../data/portfolio";
 import { textContent } from "../constants";
 
@@ -79,11 +79,19 @@ export function AssignmentStream({
                 </div>
 
                 <div className="min-w-0">
-                  <p className="font-mono text-[10px] tracking-[0.14em] text-[#8E8882] uppercase">
-                    {assignment.youtubeId
-                      ? textContent.video.badge
-                      : `${textContent.assignmentStream.itemLabelPrefix} ${assignment.number}`}
-                  </p>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <p className="font-mono text-[10px] tracking-[0.14em] text-[#8E8882] uppercase">
+                      {assignment.youtubeId
+                        ? textContent.video.badge
+                        : `${textContent.assignmentStream.itemLabelPrefix} ${assignment.number}`}
+                    </p>
+                    {assignment.streamNote && (
+                      <span className="inline-flex items-center gap-1 rounded-full bg-[#EFE5DD] px-2 py-0.5 font-mono text-[9px] font-medium tracking-[0.08em] text-[#A84824] uppercase">
+                        <ImageIcon className="h-2.5 w-2.5" aria-hidden="true" />
+                        <span>{assignment.streamNote}</span>
+                      </span>
+                    )}
+                  </div>
                   <h3 className="mt-0.5 truncate text-base font-semibold text-[#1A1715] sm:text-[17px]">
                     {assignment.title}
                   </h3>
@@ -93,29 +101,11 @@ export function AssignmentStream({
                 </div>
               </div>
 
-              {/* Right: Waveform + Arrow button */}
-              <div className="flex items-center gap-4 sm:gap-6 shrink-0">
-                <div
-                  aria-hidden="true"
-                  className="hidden sm:flex h-8 items-center gap-[2.5px]"
-                >
-                  {assignment.waveform.map((height, barIdx) => {
-                    const isHighlighted = barIdx < assignment.activeBarCount;
-                    return (
-                      <span
-                        key={barIdx}
-                        className={`w-[2px] rounded-full transition-colors duration-200 ${
-                          isHighlighted
-                            ? "bg-[#E85322]"
-                            : isActive
-                              ? "bg-[#B8B2A9]"
-                              : "bg-[#CCC7BF] group-hover:bg-[#B2ACA3]"
-                        }`}
-                        style={{ height: `${Math.round(height * 28)}px` }}
-                      />
-                    );
-                  })}
-                </div>
+              {/* Right: Year + Arrow button */}
+              <div className="flex items-center gap-4 shrink-0">
+                {/* <span className="hidden sm:inline font-mono text-[11px] tracking-[0.12em] text-[#8E8882]">
+                  {assignment.year}
+                </span> */}
 
                 <span
                   aria-hidden="true"

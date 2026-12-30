@@ -25,19 +25,49 @@ export const textContent = {
 
   homepage: {
     bannerAriaLabel: "Giới thiệu",
-    eyebrow: "PORTFOLIO",
+    eyebrow: "PORTFOLIO NHẬP MÔN CÔNG NGHỆ SỐ VÀ ỨNG DỤNG TRÍ TUỆ NHÂN TẠO",
     name: "Ngô Quang Dương",
     taglines: [
       "Sinh viên K71 ngành Toán học",
       "Khoa Toán - Cơ - Tin học   ·   Đại học Khoa học Tự Nhiên Hà Nội",
     ],
     portraitAlt: "Ảnh của Ngô Quang Dương",
+    learningGoals: {
+      eyebrow: "01  /  TÔI HƯỚNG ĐẾN ĐIỀU GÌ?",
+      heading: "Mục tiêu học tập",
+      items: [
+        {
+          number: "01",
+          title: "Nâng vốn kiến thức chuyên ngành",
+          description: "Chuẩn bị vốn kiến thức và hành trang nghiên cứu khoa học.",
+        },
+        {
+          number: "02",
+          title: "Trang bị kinh nghiệm sử dụng AI và công cụ số",
+          description: "Tiếp thu các tiến bộ trong AI, lập trình, các công cụ số để phát triển.",
+        },
+        {
+          number: "03",
+          title: "Trình bày lập luận rõ ràng, có trách nhiệm",
+          description: "Giải thích vì sao một kết quả đúng, thay vì chỉ nêu đáp án.",
+        },
+      ],
+    },
+    portfolioPurpose: {
+      eyebrow: "02  /  VÌ SAO CÓ TRANG NÀY?",
+      heading: "Mục đích portfolio",
+      highlight: "Ghi lại hành trình tôi phát triển qua từng bài tập",
+      description:
+        "Mỗi video và bài tập ở đây là một dấu mốc nhỏ - Cách tôi thử nghiệm với công cụ mới, thực hiện nhiệm vụ được giao, nhìn lại xem mình đã học được gì và tiến bộ ra sao.",
+      courseLabel: "HỌC PHẦN",
+      courseName: "Nhập môn công nghệ số và ứng dụng trí tuệ nhân tạo",
+    },
   },
 
   assignmentStream: {
     ariaLabel: "Selected work",
     heading: "Video & Bài tập",
-    entriesSuffix: " ↓",
+    entriesSuffix: "MỤC ↓",
     itemLabelPrefix: "BÀI TẬP",
   },
 
@@ -47,7 +77,7 @@ export const textContent = {
     location: "Nơi sống",
     locationValue: "Hà Nội",
     hobbies: "Sở thích",
-    hobbiesValue: "Chơi với mèo, đọc tiểu luận, học ngoại ngữ",
+    hobbiesValue: "Chơi với mèo, đọc tiểu luận",
     yearOfBirth: "Năm sinh",
     yearOfBirthValue: "1998",
     interests: "Mối quan tâm",
@@ -67,73 +97,78 @@ export const textContent = {
   },
 
   assignment1: {
-    title: "Fourier Explorer",
-    category: "Harmonic analysis",
+    title: "Thao tác cơ bản với tệp tin và thư mục",
+    category: "Mục 1.4 · Quản lý tệp tin",
     year: "2026",
+    pdfPreviewUrl:
+      "https://drive.google.com/file/d/1FS8GVIsdHi5ORT9glkYCFEhS5YuiQYBA/preview",
+    pdfExternalUrl:
+      "https://drive.google.com/file/d/1FS8GVIsdHi5ORT9glkYCFEhS5YuiQYBA/view?usp=drive_link",
     summary:
-      "Interactive study of Fourier series convergence, partial sums, and the Gibbs phenomenon across piecewise-smooth functions.",
+      "Trình bày cấu trúc thư mục tối ưu và quy tắc đặt tên tệp đã thiết lập, kèm ảnh chụp minh họa.",
     deliverablesText:
-      "Real-time harmonic synthesis, L2 error plots, and concise derivations of Dirichlet kernel behavior.",
+      "Hệ thống phân cấp thư mục học tập khoa học, quy chuẩn đặt tên tệp nhất quán và ảnh chụp minh họa thực tế.",
   },
 
   assignment2: {
-    title: "Markov Chains",
-    category: "Probability",
+    title: "Tìm kiếm và đánh giá thông tin học thuật",
+    category: "Mục 2.4 · Thông tin học thuật",
     year: "2026",
     summary:
-      "Simulation and stationary-distribution analysis for finite-state Markov processes, hitting times, and mixing rates.",
+      "Trình bày kết quả tìm kiếm học thuật bằng các toán tử nâng cao và bảng đánh giá nguồn tin đã thực hiện.",
     deliverablesText:
-      "Transition-matrix visualizer, Monte Carlo path sampler, and spectral-gap convergence notes.",
+      "Bộ truy vấn sử dụng toán tử tìm kiếm nâng cao, kết quả lọc tài liệu và bảng tiêu chí đánh giá độ tin cậy nguồn tin.",
   },
 
   assignment3: {
-    title: "Eigenvalue Lab",
-    category: "Linear algebra",
-    year: "2025",
+    title: "Viết Prompt hiệu quả cho các tác vụ học tập",
+    category: "Mục 3.4 · Kỹ thuật Prompt",
+    year: "2026",
     summary:
-      "Geometric exploration of spectral decomposition, singular value factorization, and linear transformations in R² and R³.",
+      "Trình bày sự so sánh giữa Prompt ban đầu và Prompt cải tiến cùng kết quả đầu ra từ AI.",
     deliverablesText:
-      "Interactive basis-change plots, SVD compression demos, and proofs of the spectral theorem.",
+      "Phân tích điểm hạn chế của Prompt ban đầu, cấu trúc Prompt cải tiến và đối chiếu chất lượng phản hồi từ AI.",
   },
 
   assignment4: {
-    title: "Prime Sieve Notes",
-    category: "Number theory",
-    year: "2025",
+    title: "Sử dụng công cụ hợp tác trực tuyến cho dự án nhóm",
+    category: "Mục 4.4 · Hợp tác trực tuyến",
+    year: "2026",
     summary:
-      "Expository notes and benchmarks comparing segmented Eratosthenes sieves with asymptotic prime-counting estimates.",
+      "Trình bày minh chứng về việc sử dụng công cụ quản lý dự án nhóm và cách thức phối hợp trực tuyến.",
     deliverablesText:
-      "Complexity analysis, empirical error tables for π(x) vs. Li(x), and reproducible scripts.",
+      "Minh chứng phân công công việc, theo dõi tiến độ trên công cụ trực tuyến và quy trình phối hợp nhóm.",
   },
 
   assignment5: {
-    title: "ODE Phase Portraits",
-    category: "Differential equations",
-    year: "2025",
+    title: "Sử dụng AI tạo sinh để hỗ trợ sáng tạo nội dung",
+    category: "Mục 5.4 · AI tạo sinh",
+    year: "2026",
+    streamNote: "Infographic",
     summary:
-      "Vector-field and trajectory plotter for planar autonomous dynamical systems, limit cycles, and linear stability.",
+      "Trưng bày sản phẩm nội dung số hoàn thiện (hình ảnh, video hoặc bài viết) được hỗ trợ bởi AI.",
     deliverablesText:
-      "RK4 numerical integrator, Jacobian linearization classifier, and nullcline overlays.",
+      "Sản phẩm nội dung số hoàn chỉnh kèm mô tả quy trình lên ý tưởng, tinh chỉnh và hoàn thiện cùng AI tạo sinh.",
   },
 
   assignment6: {
-    title: "LaTeX Proof Archive",
-    category: "Mathematical writing",
-    year: "2024",
+    title: "Sử dụng AI có trách nhiệm trong học tập và nghiên cứu",
+    category: "Mục 6.4 · Đạo đức AI",
+    year: "2026",
     summary:
-      "Curated collection of solved problems, counterexamples, and lecture notes in real analysis and point-set topology.",
+      "Trình bày bộ nguyên tắc cá nhân về sử dụng AI có trách nhiệm dựa trên các nghiên cứu đã thực hiện.",
     deliverablesText:
-      "Typeset problem sets, theorem-dependency index, and clean expository writeups.",
+      "Bộ nguyên tắc cá nhân về tính liêm chính học thuật, kiểm chứng thông tin và trích dẫn minh bạch khi dùng AI.",
   },
 
   assignment7: {
-    title: "Complex Analysis",
-    category: "Complex variables",
-    year: "2024",
+    title: "Phân tích tài liệu với trợ lý nghiên cứu AI",
+    category: "Bài 7A.4 · AI trong KHTN & KT-CN",
+    year: "2026",
     summary:
-      "Visualizing conformal mappings, contour integration, and residue calculus across the complex plane.",
+      "Phân tích tài liệu chuyên ngành trong Khoa học tự nhiên & Kỹ thuật - Công nghệ với sự hỗ trợ của trợ lý nghiên cứu AI.",
     deliverablesText:
-      "Domain-coloring plots, Cauchy integral theorem notes, and worked residue examples.",
+      "Tóm tắt cấu trúc tài liệu, trích xuất luận điểm chính, kiểm chứng thuật ngữ chuyên ngành và ghi chú phản biện.",
   },
 
   video: {
@@ -157,7 +192,7 @@ export const textContent = {
   footer: {
     brandName: "Ngô Quang Dương",
     brandBio:
-      "Portfolio cho môn học Nhập môn công nghệ số và ứng dụng trí tuệ nhân tạo",
+      "Portfolio cho môn học Nhập môn công nghệ số và ứng dụng trí tuệ nhân tạo, học kì 1 năm học 2026-2027.",
     navigationHeading: "Điều hướng",
     linkHomepage: "Giới thiệu",
     linkAssignment1: "Bài tập 01",

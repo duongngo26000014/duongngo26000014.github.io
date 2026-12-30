@@ -21,13 +21,13 @@ interface EntryComponentProps {
 
 const ENTRY_COMPONENTS: Record<string, ComponentType<EntryComponentProps>> = {
   "youtube-video": VideoShowcase,
-  "after-hours": Assignment01,
-  "common-ground": Assignment02,
-  "soft-signal": Assignment03,
-  "field-notes": Assignment04,
-  "night-shift": Assignment05,
-  "quiet-form": Assignment06,
-  "complex-analysis": Assignment07,
+  "thao-tac-tep-tin-thu-muc": Assignment01,
+  "tim-kiem-thong-tin-hoc-thuat": Assignment02,
+  "viet-prompt-hieu-qua": Assignment03,
+  "cong-cu-hop-tac-truc-tuyen": Assignment04,
+  "ai-tao-sinh-sang-tao-noi-dung": Assignment05,
+  "su-dung-ai-co-trach-nhiem": Assignment06,
+  "phan-tich-tai-lieu-ai": Assignment07,
 };
 
 export function meta({ params }: Route.MetaArgs) {

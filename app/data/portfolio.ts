@@ -14,10 +14,8 @@ export interface AssignmentItem {
   deliverables: string[];
   /** Optional YouTube video ID to embed full-width on the assignment page */
   youtubeId?: string;
-  /** Relative bar heights (0.15 to 1) for the audio-style waveform */
-  waveform: number[];
-  /** Number of leading bars highlighted in orange when active */
-  activeBarCount: number;
+  /** Optional short note badge displayed in the assignment stream */
+  streamNote?: string;
 }
 
 export const ASSIGNMENTS: AssignmentItem[] = [
@@ -34,16 +32,9 @@ export const ASSIGNMENTS: AssignmentItem[] = [
     summary: textContent.video.summary,
     deliverablesText: textContent.video.deliverablesText,
     deliverables: ["Video Presentation", "Exposition", "Notes"],
-    waveform: [
-      0.4, 0.6, 0.5, 0.75, 0.85, 0.65, 0.45, 0.7, 0.9, 0.55, 0.4, 0.6, 0.5,
-      0.35, 0.65, 0.8, 0.55, 0.4, 0.6, 0.75, 0.5, 0.35, 0.55, 0.7, 0.85, 0.6,
-      0.45, 0.6, 0.5, 0.35, 0.65, 0.55, 0.4, 0.7, 0.5, 0.35, 0.55, 0.45, 0.6,
-      0.4, 0.3, 0.25,
-    ],
-    activeBarCount: 11,
   },
   {
-    id: "after-hours",
+    id: "thao-tac-tep-tin-thu-muc",
     number: "01",
     title: textContent.assignment1.title,
     category: textContent.assignment1.category,
@@ -53,17 +44,10 @@ export const ASSIGNMENTS: AssignmentItem[] = [
     accentColor: "#E87344",
     summary: textContent.assignment1.summary,
     deliverablesText: textContent.assignment1.deliverablesText,
-    deliverables: ["Harmonic Series", "Visualization", "Derivations", "TypeScript"],
-    waveform: [
-      0.35, 0.55, 0.4, 0.75, 0.9, 0.6, 0.95, 0.7, 0.45, 0.8, 0.5, 0.3, 0.65,
-      0.4, 0.25, 0.5, 0.7, 0.45, 0.3, 0.6, 0.85, 0.55, 0.4, 0.75, 0.9, 0.65,
-      0.45, 0.3, 0.55, 0.7, 0.5, 0.35, 0.6, 0.8, 0.45, 0.3, 0.5, 0.65, 0.4,
-      0.25, 0.45, 0.3,
-    ],
-    activeBarCount: 11,
+    deliverables: ["Cấu trúc thư mục", "Quy tắc đặt tên", "Ảnh minh họa"],
   },
   {
-    id: "common-ground",
+    id: "tim-kiem-thong-tin-hoc-thuat",
     number: "02",
     title: textContent.assignment2.title,
     category: textContent.assignment2.category,
@@ -73,17 +57,10 @@ export const ASSIGNMENTS: AssignmentItem[] = [
     accentColor: "#63B89E",
     summary: textContent.assignment2.summary,
     deliverablesText: textContent.assignment2.deliverablesText,
-    deliverables: ["Stochastic Matrix", "Monte Carlo", "Spectral Gap", "Python"],
-    waveform: [
-      0.25, 0.4, 0.65, 0.5, 0.8, 0.9, 0.55, 0.7, 0.85, 0.6, 0.4, 0.75, 0.5,
-      0.35, 0.6, 0.45, 0.7, 0.9, 0.65, 0.4, 0.55, 0.75, 0.5, 0.3, 0.6, 0.85,
-      0.7, 0.45, 0.35, 0.55, 0.75, 0.6, 0.4, 0.65, 0.5, 0.3, 0.55, 0.45, 0.7,
-      0.4, 0.3, 0.2,
-    ],
-    activeBarCount: 13,
+    deliverables: ["Toán tử nâng cao", "Tìm kiếm học thuật", "Đánh giá nguồn tin"],
   },
   {
-    id: "soft-signal",
+    id: "viet-prompt-hieu-qua",
     number: "03",
     title: textContent.assignment3.title,
     category: textContent.assignment3.category,
@@ -93,17 +70,10 @@ export const ASSIGNMENTS: AssignmentItem[] = [
     accentColor: "#A596E8",
     summary: textContent.assignment3.summary,
     deliverablesText: textContent.assignment3.deliverablesText,
-    deliverables: ["SVD", "Spectral Theorem", "Interactive Plot", "Linear Maps"],
-    waveform: [
-      0.4, 0.6, 0.75, 0.5, 0.85, 0.65, 0.95, 0.8, 0.55, 0.7, 0.45, 0.3, 0.5,
-      0.65, 0.4, 0.75, 0.6, 0.35, 0.55, 0.8, 0.5, 0.45, 0.7, 0.9, 0.6, 0.4,
-      0.65, 0.5, 0.35, 0.6, 0.75, 0.55, 0.4, 0.7, 0.85, 0.5, 0.35, 0.55, 0.45,
-      0.3, 0.4, 0.25,
-    ],
-    activeBarCount: 11,
+    deliverables: ["Prompt ban đầu", "Prompt cải tiến", "Đầu ra AI"],
   },
   {
-    id: "field-notes",
+    id: "cong-cu-hop-tac-truc-tuyen",
     number: "04",
     title: textContent.assignment4.title,
     category: textContent.assignment4.category,
@@ -113,37 +83,24 @@ export const ASSIGNMENTS: AssignmentItem[] = [
     accentColor: "#D4BD8A",
     summary: textContent.assignment4.summary,
     deliverablesText: textContent.assignment4.deliverablesText,
-    deliverables: ["Segmented Sieve", "Asymptotics", "Benchmarks", "Exposition"],
-    waveform: [
-      0.3, 0.5, 0.65, 0.8, 0.45, 0.9, 0.7, 0.55, 0.4, 0.75, 0.5, 0.35, 0.6,
-      0.45, 0.7, 0.85, 0.5, 0.35, 0.6, 0.45, 0.7, 0.55, 0.3, 0.5, 0.75, 0.65,
-      0.4, 0.6, 0.85, 0.5, 0.35, 0.55, 0.7, 0.45, 0.3, 0.6, 0.5, 0.4, 0.65,
-      0.45, 0.3, 0.25,
-    ],
-    activeBarCount: 10,
+    deliverables: ["Quản lý dự án", "Phối hợp nhóm", "Minh chứng"],
   },
   {
-    id: "night-shift",
+    id: "ai-tao-sinh-sang-tao-noi-dung",
     number: "05",
     title: textContent.assignment5.title,
     category: textContent.assignment5.category,
     year: textContent.assignment5.year,
+    streamNote: textContent.assignment5.streamNote,
     color: "#25323D",
     cardBg: "#1A242D",
     accentColor: "#7EB2D9",
     summary: textContent.assignment5.summary,
     deliverablesText: textContent.assignment5.deliverablesText,
-    deliverables: ["RK4 Solver", "Phase Plane", "Stability", "Dynamical Systems"],
-    waveform: [
-      0.45, 0.65, 0.5, 0.85, 0.7, 0.4, 0.75, 0.9, 0.6, 0.45, 0.55, 0.35, 0.65,
-      0.8, 0.5, 0.4, 0.6, 0.75, 0.55, 0.3, 0.5, 0.7, 0.85, 0.6, 0.45, 0.65,
-      0.5, 0.35, 0.6, 0.75, 0.55, 0.4, 0.5, 0.7, 0.45, 0.3, 0.55, 0.4, 0.6,
-      0.35, 0.25, 0.2,
-    ],
-    activeBarCount: 12,
+    deliverables: ["AI tạo sinh", "Nội dung số", "Quy trình sáng tạo"],
   },
   {
-    id: "quiet-form",
+    id: "su-dung-ai-co-trach-nhiem",
     number: "06",
     title: textContent.assignment6.title,
     category: textContent.assignment6.category,
@@ -153,17 +110,10 @@ export const ASSIGNMENTS: AssignmentItem[] = [
     accentColor: "#DF7F95",
     summary: textContent.assignment6.summary,
     deliverablesText: textContent.assignment6.deliverablesText,
-    deliverables: ["Real Analysis", "Topology", "LaTeX", "Problem Sets"],
-    waveform: [
-      0.35, 0.45, 0.7, 0.6, 0.9, 0.5, 0.75, 0.85, 0.55, 0.4, 0.65, 0.45, 0.3,
-      0.55, 0.75, 0.5, 0.65, 0.8, 0.45, 0.35, 0.6, 0.5, 0.7, 0.85, 0.55, 0.4,
-      0.65, 0.5, 0.35, 0.55, 0.75, 0.6, 0.45, 0.65, 0.4, 0.3, 0.5, 0.6, 0.45,
-      0.35, 0.25, 0.2,
-    ],
-    activeBarCount: 10,
+    deliverables: ["Nguyên tắc AI", "Liêm chính học thuật", "Nghiên cứu"],
   },
   {
-    id: "complex-analysis",
+    id: "phan-tich-tai-lieu-ai",
     number: "07",
     title: textContent.assignment7.title,
     category: textContent.assignment7.category,
@@ -173,14 +123,7 @@ export const ASSIGNMENTS: AssignmentItem[] = [
     accentColor: "#D99B78",
     summary: textContent.assignment7.summary,
     deliverablesText: textContent.assignment7.deliverablesText,
-    deliverables: ["Conformal Maps", "Contour Integrals", "Residue Calculus"],
-    waveform: [
-      0.35, 0.55, 0.45, 0.7, 0.85, 0.6, 0.4, 0.75, 0.9, 0.5, 0.35, 0.6, 0.45,
-      0.3, 0.65, 0.8, 0.5, 0.35, 0.6, 0.75, 0.45, 0.3, 0.55, 0.7, 0.85, 0.55,
-      0.4, 0.6, 0.45, 0.35, 0.65, 0.5, 0.4, 0.7, 0.5, 0.3, 0.55, 0.45, 0.6,
-      0.4, 0.3, 0.2,
-    ],
-    activeBarCount: 12,
+    deliverables: ["Phân tích tài liệu", "Trợ lý nghiên cứu AI", "KHTN & KT-CN"],
   },
 ];
 

@@ -1,8 +1,9 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { ASSIGNMENTS, type AssignmentItem } from "../../data/portfolio";
 import { textContent } from "../../constants";
+import { AssignmentPagination } from "./AssignmentPagination";
 
 export interface VideoTemplateProps {
   assignment: AssignmentItem;
@@ -35,9 +36,16 @@ export function VideoTemplate({
           <span>{textContent.assignmentPage.backToHome}</span>
         </Link>
 
-        <p className="font-mono text-[10px] sm:text-[11px] tracking-[0.14em] text-[#7A746E] uppercase">
-          {textContent.video.badge}
-        </p>
+        <div className="flex flex-wrap items-center gap-3">
+          <p className="font-mono text-[10px] sm:text-[11px] tracking-[0.14em] text-[#7A746E] uppercase">
+            {textContent.video.badge}
+          </p>
+          <AssignmentPagination
+            prevAssignment={prevAssignment}
+            nextAssignment={nextAssignment}
+            compact
+          />
+        </div>
       </div>
 
       {/* Video Header */}
@@ -104,30 +112,10 @@ export function VideoTemplate({
           {textContent.assignmentPage.footerLabel}
         </p>
 
-        <div className="flex items-center gap-2.5">
-          {prevAssignment && (
-            <Link
-              to={`/assignments/${prevAssignment.id}`}
-              className="inline-flex items-center gap-1.5 rounded-md bg-[#EAE6DF] px-4 py-2 text-xs font-medium text-[#1A1715] hover:bg-[#E0DBD2] transition-colors"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>
-                {textContent.assignmentPage.navLabelPrefix} {Number(prevAssignment.number)}
-              </span>
-            </Link>
-          )}
-          {nextAssignment && (
-            <Link
-              to={`/assignments/${nextAssignment.id}`}
-              className="inline-flex items-center gap-1.5 rounded-md bg-[#EAE6DF] px-4 py-2 text-xs font-medium text-[#1A1715] hover:bg-[#E0DBD2] transition-colors"
-            >
-              <span>
-                {textContent.assignmentPage.navLabelPrefix} {Number(nextAssignment.number)}
-              </span>
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </Link>
-          )}
-        </div>
+        <AssignmentPagination
+          prevAssignment={prevAssignment}
+          nextAssignment={nextAssignment}
+        />
       </footer>
     </main>
   );

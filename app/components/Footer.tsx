@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import { ArrowUp, ArrowUpRight } from "lucide-react";
+import { ASSIGNMENTS } from "../data/portfolio";
 import { textContent } from "../constants";
 
 export function Footer() {
@@ -49,7 +50,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  to="/assignments/youtube-video"
+                  to={`/assignments/${ASSIGNMENTS[0].id}`}
                   className="text-[#D8D3CC] hover:text-[#E66B43] transition-colors"
                 >
                   {textContent.footer.linkVideo}
@@ -57,7 +58,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  to="/assignments/after-hours"
+                  to={`/assignments/${ASSIGNMENTS[1].id}`}
                   className="text-[#D8D3CC] hover:text-[#E66B43] transition-colors"
                 >
                   {textContent.footer.linkAssignment1}
@@ -65,7 +66,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  to="/assignments/common-ground"
+                  to={`/assignments/${ASSIGNMENTS[2].id}`}
                   className="text-[#D8D3CC] hover:text-[#E66B43] transition-colors"
                 >
                   {textContent.footer.linkAssignment2}
@@ -73,7 +74,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  to="/assignments/soft-signal"
+                  to={`/assignments/${ASSIGNMENTS[3].id}`}
                   className="text-[#D8D3CC] hover:text-[#E66B43] transition-colors"
                 >
                   {textContent.footer.linkAssignment3}
@@ -81,7 +82,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  to="/assignments/field-notes"
+                  to={`/assignments/${ASSIGNMENTS[4].id}`}
                   className="text-[#D8D3CC] hover:text-[#E66B43] transition-colors"
                 >
                   {textContent.footer.linkAssignment4}
@@ -89,7 +90,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  to="/assignments/night-shift"
+                  to={`/assignments/${ASSIGNMENTS[5].id}`}
                   className="text-[#D8D3CC] hover:text-[#E66B43] transition-colors"
                 >
                   {textContent.footer.linkAssignment5}
@@ -97,7 +98,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  to="/assignments/quiet-form"
+                  to={`/assignments/${ASSIGNMENTS[6].id}`}
                   className="text-[#D8D3CC] hover:text-[#E66B43] transition-colors"
                 >
                   {textContent.footer.linkAssignment6}
@@ -105,7 +106,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  to="/assignments/complex-analysis"
+                  to={`/assignments/${ASSIGNMENTS[7].id}`}
                   className="text-[#D8D3CC] hover:text-[#E66B43] transition-colors"
                 >
                   {textContent.footer.linkAssignment7}
