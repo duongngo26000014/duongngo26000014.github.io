@@ -1,0 +1,585 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper,left=2.5cm,top=2.5cm,right=2.5cm,bottom=2.5cm]{geometry}
+\usepackage[utf8]{vietnam}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{mathpazo}
+
+% Bang mau hoc thuat (tuong dong voi phong cach bao cao Bai tap 1)
+\definecolor{AccentBlue}{HTML}{1D88B8}
+\definecolor{AccentWarm}{HTML}{C85A32}
+\definecolor{SoftBg}{HTML}{F7F6F2}
+\definecolor{CodeBg}{HTML}{181615}
+\definecolor{CodeText}{HTML}{F3EFEA}
+\definecolor{MutedText}{HTML}{5E5852}
+\definecolor{RuleGray}{HTML}{D9D4CB}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1.15em}
+
+\graphicspath{{../public/images/assignment3/}}
+
+\begin{document}
+
+% Trang tieu de gon gang
+\begin{flushleft}
+  {\small\bfseries\color{AccentBlue} BÀI 3: TỔNG QUAN VỀ TRÍ TUỆ NHÂN TẠO}\\[4pt]
+  {\LARGE\bfseries Viết prompt hiệu quả cho các tác vụ học tập}\\[8pt]
+  {\small\color{MutedText}
+    \textbf{Sinh viên:} Ngô Quang Dương \quad|\quad
+    \textbf{Mã SV:} 26000014 \quad|\quad
+    \textbf{Ngành:} Toán học (Khóa 71)\\
+    \textbf{Đơn vị:} Khoa Toán - Cơ - Tin học, Trường Đại học Khoa học Tự nhiên Hà Nội\\
+    \textbf{Học phần:} Nhập môn công nghệ số và ứng dụng trí tuệ nhân tạo
+  }
+\end{flushleft}
+
+\tableofcontents
+
+\section{Lựa chọn tác vụ}
+
+\subsection{Tóm tắt một bài đọc/tài liệu học thuật}
+
+Tóm tắt cuốn sách \textit{Linear Algebra Done Right} (lần in thứ tư) của tác giả Sheldon Axler.
+
+\subsection{Giải thích một khái niệm phức tạp}
+
+Giải thích khái niệm entropy trong nhiệt động lực học.
+
+\subsection{Tạo bộ câu hỏi ôn tập cho một chủ đề}
+
+Tạo bộ câu hỏi ôn tập cho môn đại số tuyến tính (dành cho sinh viên không chuyên Toán).
+
+\section{Các prompt cho từng tác vụ}
+
+Dưới đây là các mục tương ứng với từng tác vụ. Với mỗi tác vụ, tôi đưa ra ba prompt khác nhau: prompt đầu tiên đơn giản, prompt thứ hai cụ thể hơn một chút, prompt thứ ba vận dụng các kĩ thuật prompt engineering.
+
+\subsection{Tóm tắt một bài đọc/tài liệu học thuật}
+
+\subsubsection*{Prompt đơn giản}
+
+Hãy tóm tắt cuốn sách Linear Algebra Done Right của tác giả Sheldon Axler, lần in thứ tư.
+
+\subsubsection*{Prompt cải tiến}
+
+Hãy tóm tắt nội dung cuốn sách Linear Algebra Done Right (lần in thứ tư) của Sheldon Axler. Trình bày tóm tắt theo từng chương: mục tiêu chính, các khái niệm và định lý cốt lõi. Giới hạn độ dài khoảng 500{-}700 từ, dùng gạch đầu dòng cho dễ đọc.
+
+\subsubsection*{Prompt nâng cao}
+
+Vai trò: Coi bạn là một giảng viên đại học dạy đại số tuyến tính, có kinh nghiệm giảng dạy từ giáo trình của Sheldon Axler.
+
+Nhiệm vụ: Tóm tắt cuốn Linear Algebra Done Right của Sheldon Axler, lần in thứ tư.
+
+Ngữ cảnh: Người hỏi là sinh viên đại học năm thứ nhất, học đại số tuyến tính lần đầu.
+
+Yêu cầu: Trình bày tổng quan nội dung cuốn sách, tóm tắt từng chương sách, trong đó nêu rõ các khái niệm và kết quả trọng tâm. Hãy cho biết những điểm hay, điểm khó khi học từ cuốn sách này đối với người mới.
+
+Ràng buộc: Trả lời dưới 1000 từ, dùng định dạng Markdown, có gạch đầu dòng, không bịa thêm nếu không rõ, giữ giọng văn nghiêm túc và dùng từ dễ hiểu.
+
+Kiểm tra: Không được nhầm lẫn bản in thứ tư với các bản in trước đó.
+
+\subsection{Giải thích một khái niệm phức tạp}
+
+\subsubsection*{Prompt đơn giản}
+
+Khái niệm entropy trong nhiệt động lực học khó quá. Hãy giải thích nó cho tôi với.
+
+\subsubsection*{Prompt cải tiến}
+
+Hãy giải thích khái niệm entropy trong nhiệt động lực học cho người mới học. Trình bày (1) định nghĩa trực giác bằng lời, (2) ý nghĩa vật lý, (3) các công thức và định luật cơ bản kèm giải thích từng đại lượng, (4) hai ví dụ đời thường, và (5) hai ví dụ tính toán đơn giản. Trả lời trong khoảng 400 đến 600 từ, dùng gạch đầu dòng và công thức rõ ràng.
+
+\subsubsection*{Prompt nâng cao}
+
+Vai trò: Bạn là giảng viên vật lý đại cương, giỏi diễn đạt trực giác trước khi đi vào công thức, có kinh nghiệm dạy sinh viên năm nhất không chuyên vật lý.
+
+Nhiệm vụ: Giải thích khái niệm entropy trong nhiệt động lực học cho người đang thấy khó hiểu.
+
+Ngữ cảnh: Người học đã biết về khái niệm nhiệt độ, nhiệt năng, định luật 1 của nhiệt động lực học, chưa biết gì về calculus và vật lý thống kê, muốn hiểu bản chất, chưa cần giải quyết các bài toán phức tạp.
+
+Yêu cầu nội dung: Theo thứ tự, (1) hãy giải thích entropy bằng trực giác và những khái niệm quen thuộc, (2) nêu định nghĩa vật lý, đưa ra các định luật, công thức kèm theo giải thích, (3) nêu ý nghĩa vật lý, (4) những hiểu lầm hay gặp, rồi cung cấp (5) ví dụ trong đời sống và (6) ví dụ bài tập tính toán kèm lời giải.
+
+Ràng buộc: Trả lời dưới 1000 từ, dùng định dạng Markdown, rõ tiêu đề từng ý trả lời theo sáu yêu cầu trên, chú thích rõ phần nào là đơn giản hóa.
+
+Kiểm tra: Đừng nhầm lẫn entropy nhiệt động lực học với entropy thông tin.
+
+\subsection{Tạo bộ câu hỏi ôn tập cho một chủ đề}
+
+\subsubsection*{Prompt đơn giản}
+
+Tạo bộ câu hỏi ôn tập cho bài thi cuối học kì môn đại số tuyến tính.
+
+\subsubsection*{Prompt cải tiến}
+
+Hãy tạo một bộ câu hỏi ôn tập gồm 30 câu cho bài thi tự luận cuối kì môn đại số tuyến tính cho sinh viên năm nhất. Phân loại câu hỏi theo chủ đề (không gian vector, ánh xạ tuyến tính, ma trận, định thức, giá trị riêng và vector riêng, chéo hóa). Mỗi câu có đáp án hoặc gợi ý ngắn.
+
+\subsubsection*{Prompt nâng cao}
+
+Vai trò: Bạn là giảng viên đại số tuyến tính cho sinh viên năm thứ nhất nhưng không thuộc chuyên ngành Toán học.
+
+Nhiệm vụ: Tạo một bộ câu hỏi ôn tập cho bài thi cuối kì môn đại số tuyến tính, cùng với đáp án và gợi ý.
+
+Ngữ cảnh: Sinh viên đã học các chủ đề: hệ phương trình tuyến tính và phương pháp khử Gauss-Jordan, ma trận và các phép toán với ma trận, không gian vector hữu hạn chiều, ánh xạ tuyến tính, giá trị riêng và vector riêng, không gian tích vô hướng, dạng song tuyến tính và dạng toàn phương. Tuy nhiên, sinh viên không được dạy sâu về lý thuyết mà tập trung vào các bài tập tính toán, chỉ dùng các suy luận không phức tạp.
+
+Yêu cầu nội dung: Với mỗi chủ đề, hãy cung cấp 3 đến 5 bài tập cùng gợi ý và lời giải chi tiết, bao gồm cả bài tập tính toán là chính và một bài tập suy luận lý thuyết. Hãy phân loại theo chương và đánh dấu độ khó cho từng câu hỏi. Đáp án và gợi ý nên ngắn gọn, không cần trình bày đầy đủ. Đừng quên nêu các lưu ý cho từng chương.
+
+Ràng buộc: Không quá 30 câu hỏi. Sử dụng định dạng Markdown và Latex, không được trùng lặp ý, đảm bảo câu hỏi chính xác, không mù mờ, nêu rõ giả thiết từng bài toán. Lời giải được trình bày ở phần sau cùng. Số liệu trong bài tập tính toán cần cho ra kết quả đẹp, theo nghĩa thuận tiện với người không dùng máy tính bỏ túi.
+
+Kiểm tra: Hãy rà soát lại từng đáp án, không đưa ra bài toán hay câu hỏi mơ hồ.
+
+\section{Thử nghiệm các prompt với ChatGPT}
+
+Bên dưới phần phân tích là ảnh minh chứng sử dụng prompt với ChatGPT\@.
+
+\subsection{Tóm tắt một bài đọc/tài liệu học thuật}
+
+\subsubsection*{Prompt đơn giản}
+
+Ở prompt này, yêu cầu rất ngắn gọn và mở hoàn toàn nên ChatGPT tự quyết định cấu trúc trình bày: mở đầu bằng triết lý tiếp cận của sách (lấy không gian vector và ánh xạ tuyến tính làm trung tâm, trì hoãn định thức đến chương cuối), lập bảng tóm tắt 9 chương từ \textit{Vector Spaces} đến \textit{Multilinear Algebra and Determinants}, rồi nêu 5 kết quả lớn như định lý số chiều ($\dim V = \dim \ker T + \dim \operatorname{range} T$), định lý phổ ($A = QDQ^{\mathsf{T}}$), phân tích SVD ($A = U\Sigma V^*$), dạng chuẩn Jordan và điểm mới của ấn bản thứ tư. Ưu điểm là tính bao quát nhanh, nhưng phần trình bày thiên về liệt kê thuật ngữ toán học, chưa tối ưu cho người mới học lần đầu.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{task1/simple/pic1.png}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{task1/simple/pic2.png}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{task1/simple/pic3.png}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{task1/simple/pic4.png}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{task1/simple/pic5.png}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{task1/simple/pic6.png}
+\end{figure}
+
+\newpage
+
+\subsubsection*{Prompt cải tiến}
+
+Ở prompt này, yêu cầu tập trung vào cấu trúc học thuật: tóm tắt từng chương theo 4 gạch đầu dòng cố định (mục tiêu chính, khái niệm, định lý cốt lõi và hệ quả quan trọng), đồng thời giới hạn độ dài trong khoảng 500{-}700 từ. Nhờ vậy, câu trả lời có bố cục đồng nhất và rất dễ kiểm tra mức độ đáp ứng yêu cầu. Tuy nhiên, việc ép toàn bộ 9 chương vào dung lượng ngắn tạo ra sự đánh đổi: phần trình bày vẫn thiên về liệt kê định lý, ít không gian cho nhận xét sư phạm về điểm hay hay điểm khó đối với người đọc mới.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{task1/improved/pic1.png}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{task1/improved/pic2.png}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{task1/improved/pic3.png}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{task1/improved/pic4.png}
+\end{figure}
+
+\newpage
+
+\subsubsection*{Prompt nâng cao}
+
+Prompt này bổ sung vai trò giảng viên đại học dạy theo giáo trình Axler, ngữ cảnh sinh viên năm nhất học đại số tuyến tính lần đầu, cùng các ràng buộc về văn phong dễ hiểu và bước tự kiểm tra không nhầm lẫn ấn bản thứ tư. Nhờ đó, câu trả lời mang tính sư phạm rõ rệt nhất: bổ sung mục ``Điều cần hiểu'' ở từng chương (ví dụ nhấn mạnh đa thức và hàm số cũng là vector, hay ma trận chỉ xuất hiện khi đã chọn cơ sở), đồng thời phân tích riêng những điểm hay, những khó khăn khi chuyển từ $\mathbb{R}^2, \mathbb{R}^3$ sang không gian trừu tượng và đưa ra lộ trình 5 lời khuyên học tập cụ thể.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{task1/advanced/pic1.png}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{task1/advanced/pic2.png}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{task1/advanced/pic3.png}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{task1/advanced/pic4.png}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{task1/advanced/pic5.png}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{task1/advanced/pic6.png}
+\end{figure}
+
+\newpage
+
+\subsection{Giải thích một khái niệm phức tạp}
+
+\subsubsection*{Prompt đơn giản}
+
+Ở prompt này, do chỉ yêu cầu giải thích chung, câu trả lời mở đầu bằng hiện tượng cốc nước nóng nguội dần trong phòng mát để giới thiệu entropy, sau đó trình bày công thức vi phân $dS = \frac{\delta Q_{\text{rev}}}{T}$, công thức Boltzmann $S = k_B \ln \Omega$ và Định luật II ($\Delta S_{\text{hệ cô lập}} \ge 0$). Cách giải thích khá trực quan, nhưng người mới học vẫn dễ băn khoăn vì sao cần đến entropy khi đã có khái niệm nhiệt lượng và nhiệt độ, đồng thời xuất hiện công thức vật lý thống kê chưa cần thiết.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{task2/simple/pic1.png}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{task2/simple/pic2.png}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{task2/simple/pic3.png}
+\end{figure}
+
+\newpage
+
+\subsubsection*{Prompt cải tiến}
+
+Prompt này khắc phục phần nào hạn chế trên bằng cách yêu cầu rõ 5 thành phần: định nghĩa trực giác, ý nghĩa vật lý, công thức, hai ví dụ đời thường và hai ví dụ tính toán. Đặc biệt, bài toán truyền nhiệt từ nguồn $400\,\text{K}$ sang nguồn $300\,\text{K}$ ($\Delta S_{\text{total}} \approx 0{,}083\,\text{J/K} > 0$) giúp người học nhận ra entropy của vật nóng có thể giảm, nhưng tổng entropy vẫn tăng. Tuy nhiên, do chưa khai báo kiến thức nền của người học, phần công thức vẫn giữ cả vi phân $dS$ và công thức Boltzmann.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{task2/improved/pic1.png}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{task2/improved/pic2.png}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{task2/improved/pic3.png}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{task2/improved/pic4.png}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{task2/improved/pic5.png}
+\end{figure}
+
+\newpage
+
+\subsubsection*{Prompt nâng cao}
+
+Prompt này tạo ra khác biệt rõ nhất về mặt sư phạm khi xác định người học đã biết Định luật I ($\Delta U = Q - W$) nhưng chưa học giải tích hay vật lý thống kê. Câu trả lời vì thế bắt đầu bằng câu hỏi ``Vì sao nước không tự nóng lên?'' để phân biệt vai trò của Định luật I (bảo toàn năng lượng) và Định luật II (chiều diễn biến tự nhiên), chỉ sử dụng công thức đẳng nhiệt $\Delta S = \frac{Q_{\text{rev}}}{T}$ và chú thích rõ chỗ đơn giản hóa. Ngoài ra, bảng 5 hiểu lầm thường gặp giúp làm rõ rằng entropy không đơn thuần là sự hỗn loạn, cũng không nhất thiết tăng trong từng vật riêng lẻ.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{task2/advanced/pic1.png}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{task2/advanced/pic2.png}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{task2/advanced/pic3.png}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{task2/advanced/pic4.png}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{task2/advanced/pic5.png}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{task2/advanced/pic6.png}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{task2/advanced/pic7.png}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{task2/advanced/pic8.png}
+\end{figure}
+
+\newpage
+
+\subsection{Tạo bộ câu hỏi ôn tập cho một chủ đề}
+
+\subsubsection*{Prompt đơn giản}
+
+Ở prompt này, do yêu cầu còn chung chung, câu trả lời tự chia 4 phần (Lý thuyết, Tính toán, Chứng minh, Vận dụng nâng cao) với các câu hỏi phổ thông như khử Gauss, Gram--Schmidt hay chứng minh $\ker T$ là không gian con, đồng thời không kèm đáp án. Điều này giúp lấy ý tưởng nhanh nhưng chưa chắc phù hợp với một kỳ thi cụ thể, đặc biệt nếu sinh viên chủ yếu được kiểm tra kỹ năng tính toán.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{task3/simple/pic1.png}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{task3/simple/pic2.png}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{task3/simple/pic3.png}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{task3/simple/pic4.png}
+\end{figure}
+
+\newpage
+
+\subsubsection*{Prompt cải tiến}
+
+Prompt thứ hai cải thiện rõ rệt tính hệ thống khi quy định chính xác 30 câu, chia đều cho sáu chủ đề (mỗi chủ đề 5 câu) và yêu cầu đáp án hoặc gợi ý ngắn ngay bên dưới. Nhờ vậy, bộ đề có cấu trúc dễ theo dõi hơn, nhưng vẫn thiên về các kết quả lý thuyết như định lý hạng--số chiều hạt nhân và tính độc lập tuyến tính của các vector riêng, thiếu không gian tích vô hướng và dạng toàn phương, đồng thời đáp án đặt ngay dưới câu hỏi dễ làm mất tính tự luyện.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{task3/improved/pic1.png}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{task3/improved/pic2.png}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{task3/improved/pic3.png}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{task3/improved/pic4.png}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{task3/improved/pic5.png}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{task3/improved/pic6.png}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{task3/improved/pic7.png}
+\end{figure}
+
+\newpage
+
+\subsubsection*{Prompt nâng cao}
+
+Cuối cùng, prompt thứ ba tạo ra sự thay đổi về bản chất của bộ đề, chứ không chỉ về cách trình bày. Việc xác định sinh viên không chuyên Toán, học thiên về tính toán và đã học 7 chương cụ thể khiến câu trả lời tạo bộ đề 28 câu (4 câu/chương), bổ sung Gauss-Jordan, hình chiếu trực giao ($\operatorname{proj}_u(v) = \frac{\langle v, u \rangle}{\langle u, u \rangle}u$), Gram--Schmidt và dạng toàn phương với số liệu tính tay gọn đẹp (như $\|u\| = \sqrt{1+4+4} = 3$). Các bài tập được gắn nhãn độ khó, kèm ``Lưu ý chương'' và tách toàn bộ ``Phần B. Lời giải và đáp án'' xuống cuối để sinh viên tự làm trước khi đối chiếu.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{task3/advanced/pic1.png}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{task3/advanced/pic2.png}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{task3/advanced/pic3.png}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{task3/advanced/pic4.png}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{task3/advanced/pic5.png}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{task3/advanced/pic6.png}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{task3/advanced/pic7.png}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{task3/advanced/pic8.png}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{task3/advanced/pic9.png}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{task3/advanced/pic10.png}
+\end{figure}
+
+\newpage
+
+\section{Phân tích sự hiệu quả của các prompt}
+
+Dưới đây phân tích sự hiệu quả của các prompt trong từng tác vụ đã chọn, kèm bảng đối chiếu trực tiếp giữa ba phiên bản.
+
+\subsection{Tóm tắt một bài đọc/tài liệu học thuật}
+
+Xét về hiệu quả thiết kế prompt, ba câu hỏi về \textit{Linear Algebra Done Right} (ấn bản thứ tư) của Sheldon Axler thể hiện ba mức độ kiểm soát khác nhau đối với nhiệm vụ tóm tắt. Nhìn chung, prompt đầu tiên tối ưu sự đơn giản, prompt thứ hai tối ưu cấu trúc và khả năng kiểm tra, còn prompt thứ ba hướng đến tính phù hợp về mặt sư phạm.
+
+\subsubsection*{Prompt đơn giản}
+
+Prompt này chỉ xác định cuốn sách và yêu cầu tóm tắt, nên có ưu điểm là ngắn gọn, dễ sử dụng và cho mô hình quyền tự quyết về nội dung. Tuy nhiên, từ ``tóm tắt'' chưa làm rõ cần ưu tiên cấu trúc sách, các định lý quan trọng hay tư tưởng toán học xuyên suốt, khiến kết quả khó dự đoán.
+
+\subsubsection*{Prompt cải tiến}
+
+Prompt này hiệu quả hơn về khả năng kiểm soát đầu ra khi quy định tóm tắt theo từng chương, nêu mục tiêu, khái niệm và định lý cốt lõi, đồng thời giới hạn 500{-}700 từ. Những yêu cầu này giúp xác định tiêu chí đầy đủ và hình thức trình bày, nhưng cũng tạo ra sự đánh đổi: một cuốn sách có nhiều chương và nội dung lý thuyết sâu khó được phân tích đầy đủ về mặt sư phạm trong dung lượng ngắn như vậy.
+
+\subsubsection*{Prompt nâng cao}
+
+Prompt này bổ sung vai trò giảng viên và ngữ cảnh sinh viên năm nhất học đại số tuyến tính lần đầu, qua đó định hướng không chỉ tóm tắt những gì mà còn giải thích cho ai và ở mức độ nào. Đây là cải tiến quan trọng vì sách Axler có cách tiếp cận khá trừu tượng, nhấn mạnh không gian vector và toán tử tuyến tính thay vì bắt đầu từ các phép tính ma trận. Tuy nhiên, việc chỉ định vai trò giảng viên không tự bảo đảm tính chính xác; hiệu quả vẫn phụ thuộc vào các yêu cầu nội dung cụ thể và bước tự kiểm tra ấn bản.
+
+\begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.3cm} >{\raggedright\arraybackslash}p{3.8cm} >{\raggedright\arraybackslash}p{3.8cm} >{\raggedright\arraybackslash}p{3.8cm}@{}}
+        \toprule
+        \textbf{Tiêu chí so sánh} & \textbf{Prompt đơn giản} & \textbf{Prompt cải tiến} & \textbf{Prompt nâng cao} \\
+        \midrule
+        Định hướng đối tượng người học & Không xác định; viết theo góc nhìn tổng quan chung. & Có cấu trúc gạch đầu dòng nhưng vẫn thiên về liệt kê kiến thức. & Rõ ràng cho sinh viên năm nhất lần đầu tiếp cận, kèm mục ``Điều cần hiểu''. \\
+        Khả năng kiểm soát độ dài \& cấu trúc & Thấp; mô hình tự quyết định độ dài và các đề mục. & Cao; bám sát 4 ý/chương trong khung 500{-}700 từ. & Tốt ($< 1000$ từ); cân bằng giữa tóm tắt chương và đánh giá ưu/nhược điểm. \\
+        Kiểm soát sai lệch ấn bản & Có nhắc ấn bản 4 nhưng không có bước tự kiểm tra. & Đúng 9 chương nhưng chưa nhấn mạnh điểm khác biệt sư phạm. & Chốt rõ Chương 9 là nội dung mới của ấn bản 4 nhờ bước Kiểm tra. \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Giải thích một khái niệm phức tạp}
+
+Ba prompt về entropy trong nhiệt động lực học thể hiện sự cải thiện dần về khả năng định hướng nội dung, mức độ giải thích và sự phù hợp với người học. Nói ngắn gọn, prompt thứ nhất phù hợp để khám phá khái niệm, prompt thứ hai phù hợp để tạo tài liệu học tập có cấu trúc, còn prompt thứ ba hiệu quả nhất khi mục tiêu là giúp một đối tượng cụ thể thực sự hiểu bản chất entropy.
+
+\subsubsection*{Prompt đơn giản}
+
+Prompt này chỉ nêu khó khăn của người học và yêu cầu giải thích entropy, nên có ưu điểm là tự nhiên, ngắn gọn và thể hiện rõ nhu cầu được hỗ trợ. Tuy nhiên, prompt không xác định trình độ kiến thức hay mức độ chi tiết mong muốn, khiến mô hình phải tự quyết định nên giải thích entropy bằng trực giác, công thức nhiệt động lực học hay cách tiếp cận của vật lý thống kê.
+
+\subsubsection*{Prompt cải tiến}
+
+Prompt này hiệu quả hơn trong việc kiểm soát phạm vi và cấu trúc khi yêu cầu năm nội dung cụ thể, bao gồm định nghĩa trực giác, ý nghĩa vật lý, công thức, ví dụ đời thường và bài tập tính toán. Giới hạn 400{-}600 từ cũng giúp câu trả lời tập trung, nhưng có thể khiến việc giải thích bản chất entropy trở nên ngắn hơn mức cần thiết. Đặc biệt, prompt này chưa xác định người học đã có những kiến thức nền tảng nào, nên vẫn có nguy cơ xuất hiện các công thức vượt quá khả năng tiếp nhận.
+
+\subsubsection*{Prompt nâng cao}
+
+Prompt này khắc phục hạn chế đó bằng cách xác định vai trò giảng viên, đối tượng sinh viên năm nhất không chuyên vật lý và những kiến thức đã học, đồng thời nêu rõ người học chưa biết giải tích hay vật lý thống kê. Nhờ vậy, prompt định hướng cách giải thích phù hợp hơn, ưu tiên trực giác trước công thức và tránh những kiến thức chưa cần thiết. Yêu cầu phân biệt entropy nhiệt động lực học với entropy thông tin, cũng như chỉ ra các hiểu lầm phổ biến, còn giúp tăng tính chính xác về khái niệm. Tuy nhiên, prompt này khá dài và có nhiều ràng buộc, đòi hỏi cân đối nội dung trong giới hạn 1000 từ.
+
+\begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.3cm} >{\raggedright\arraybackslash}p{3.8cm} >{\raggedright\arraybackslash}p{3.8cm} >{\raggedright\arraybackslash}p{3.8cm}@{}}
+        \toprule
+        \textbf{Tiêu chí so sánh} & \textbf{Prompt đơn giản} & \textbf{Prompt cải tiến} & \textbf{Prompt nâng cao} \\
+        \midrule
+        Phù hợp nền tảng (chưa học giải tích) & Dùng cả vi phân $dS$ và Boltzmann $k_B \ln \Omega$. & Vẫn xuất hiện $dS$ và Boltzmann vì chưa nêu nền tảng người học. & Loại bỏ hoàn toàn calculus \& thống kê, chỉ dùng $\Delta S = Q_{\text{rev}}/T$. \\
+        Làm rõ lý do tồn tại của Entropy & Giới thiệu trực tiếp qua cốc nước nóng, chưa đối chiếu Định luật I. & Minh họa bằng bài toán truyền nhiệt nhưng chưa nhấn mạnh Định luật I vs II. & Đối chiếu trực tiếp Định luật I (bảo toàn) và Định luật II (chiều quá trình). \\
+        Phòng tránh ngộ nhận phổ biến & Có nhắc ngắn ``hỗn loạn'' chưa hoàn toàn chính xác. & Chỉ có 1 dòng lưu ý ngắn. & Có hẳn bảng 5 hiểu lầm thường gặp và phân biệt với entropy thông tin. \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Tạo bộ câu hỏi ôn tập cho một chủ đề}
+
+Ba prompt về việc tạo bộ câu hỏi ôn tập môn Đại số tuyến tính cho thấy sự khác biệt rõ rệt về khả năng xác định phạm vi kiến thức, hình thức đánh giá và mức độ phù hợp với sinh viên. Prompt thứ nhất phù hợp để tạo ý tưởng ôn tập nhanh, prompt thứ hai hiệu quả trong việc kiểm soát cấu trúc, còn prompt thứ ba phù hợp nhất để xây dựng một bộ đề luyện thi có thể sử dụng thực tế.
+
+\subsubsection*{Prompt đơn giản}
+
+Prompt này chỉ yêu cầu tạo bộ câu hỏi ôn tập cuối kỳ, nên có ưu điểm là ngắn gọn, linh hoạt, nhưng không quy định số lượng câu hỏi, nội dung đã học hay hình thức thi. Vì vậy, mô hình phải tự lựa chọn giữa bài tập tính toán và câu hỏi chứng minh, dẫn đến nguy cơ tạo ra bộ đề không sát chương trình.
+
+\subsubsection*{Prompt cải tiến}
+
+Prompt này cải thiện tính cụ thể bằng cách yêu cầu đúng 30 câu tự luận, phân loại theo sáu chủ đề và kèm đáp án hoặc gợi ý ngắn. Điều này giúp kiểm soát cấu trúc và bảo đảm các chủ đề được đề cập, nhưng việc liệt kê sẵn nội dung mà không cung cấp đề cương thực tế vẫn có thể khiến bộ đề thiếu những phần quan trọng như không gian tích vô hướng hoặc dạng toàn phương.
+
+\subsubsection*{Prompt nâng cao}
+
+Prompt này hiệu quả hơn về mặt sư phạm vì xác định rõ sinh viên năm nhất không chuyên Toán, liệt kê những nội dung đã học và nhấn mạnh chương trình thiên về tính toán thay vì chứng minh lý thuyết. Đặc biệt, yêu cầu sử dụng số liệu cho kết quả đẹp giúp các bài tập phù hợp với điều kiện làm bài không có máy tính, trong khi việc tách lời giải xuống cuối tài liệu hỗ trợ sinh viên tự luyện tập trước khi kiểm tra đáp án. Prompt này còn bổ sung yêu cầu rà soát tính chính xác, rất cần thiết đối với các bài toán ma trận, hệ phương trình và giá trị riêng. Tuy nhiên, yêu cầu ``lời giải chi tiết'' và ``đáp án, gợi ý ngắn gọn'' có phần tự mâu thuẫn, nên cần phân biệt rõ mức độ chi tiết mong muốn.
+
+\begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.3cm} >{\raggedright\arraybackslash}p{3.8cm} >{\raggedright\arraybackslash}p{3.8cm} >{\raggedright\arraybackslash}p{3.8cm}@{}}
+        \toprule
+        \textbf{Tiêu chí so sánh} & \textbf{Prompt đơn giản} & \textbf{Prompt cải tiến} & \textbf{Prompt nâng cao} \\
+        \midrule
+        Độ bám sát đề cương \& đối tượng & Tự chọn nội dung, nhiều bài chứng minh khó. & Thiếu không gian tích vô hướng \& dạng toàn phương. & Phủ đủ 7 chương theo đúng ngữ cảnh sinh viên không chuyên Toán. \\
+        Tính thực tế (không máy tính) & Không kiểm soát độ đẹp của số liệu. & Số liệu khá ổn nhưng chưa yêu cầu rõ. & Số liệu được thiết kế ra kết quả nguyên / phân số gọn đẹp. \\
+        Thiết kế hỗ trợ tự học & Không có đáp án. & Đáp án đặt ngay dưới câu hỏi, dễ bị lộ khi tự làm. & Gắn nhãn Dễ/Trung bình, có Lưu ý chương và tách lời giải xuống cuối. \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\section{Tổng hợp các nguyên tắc và mẹo viết prompt hiệu quả}
+
+Qua ba tác vụ và 9 lượt thử nghiệm trên, tôi rút ra 5 nguyên tắc cốt lõi và 6 mẹo thực hành viết prompt hiệu quả như sau.
+
+\subsection{Các nguyên tắc}
+
+\begin{enumerate}
+    \item \textbf{Xác định rõ nhiệm vụ và mục đích:} Thay vì chỉ yêu cầu ``tóm tắt một cuốn sách'' hay ``giải thích entropy'', cần làm rõ mục đích sử dụng (nắm cấu trúc, hiểu trực giác hay luyện tập tính toán) để AI chọn cách triển khai phù hợp.
+    \item \textbf{Cung cấp ngữ cảnh và xác định đối tượng tiếp nhận:} Đặc biệt quan trọng trong học tập: cho biết người học đã biết gì và chưa biết gì giúp AI hiệu chỉnh độ sâu thuật ngữ và công cụ toán học phù hợp (ví dụ: bỏ qua vi phân $dS$ và Boltzmann khi người học chưa biết giải tích ở Tác vụ 2; tránh chứng minh trừu tượng cho sinh viên không chuyên Toán ở Tác vụ 3).
+    \item \textbf{Cụ thể hóa yêu cầu nội dung theo từng thành phần:} Chỉ rõ những thành phần cần xuất hiện (trực giác, định nghĩa, hiểu lầm, ví dụ, bài tập) thay vì nói chung chung, nhưng chỉ giữ những phần thực sự phục vụ mục tiêu để tránh loãng nội dung.
+    \item \textbf{Đặt ra các ràng buộc hợp lý và nhất quán:} Số lượng câu hỏi, độ dài, định dạng và vị trí đáp án đều giúp kiểm soát kết quả. Tuy nhiên, ràng buộc phải tương thích với nhiệm vụ và không tự mâu thuẫn (như vừa yêu cầu ``lời giải chi tiết'' vừa yêu cầu ``đáp án, gợi ý ngắn gọn'' ở Tác vụ 3).
+    \item \textbf{Quy định tiêu chí chất lượng và tự kiểm tra:} Thêm mục ``Kiểm tra'' để nhắc AI tự rà soát các sai sót đặc thù của nhiệm vụ (không nhầm ấn bản thứ tư ở Tác vụ 1, không nhầm entropy nhiệt động lực học với entropy thông tin ở Tác vụ 2, kiểm tra đáp án và giả thiết ở Tác vụ 3).
+\end{enumerate}
+
+\subsection{Một số mẹo}
+
+\begin{itemize}
+    \item \textbf{Chỉ dùng vai trò (Role) khi thực sự cần thiết:} Chỉ định AI là giảng viên giúp định hướng giọng văn sư phạm, nhưng vai trò không thay thế được yêu cầu nội dung cụ thể.
+    \item \textbf{Nêu rõ cả những điều KHÔNG mong muốn:} Ví dụ: ``không sử dụng giải tích'', ``không đưa ra bài chứng minh phức tạp'' hoặc ``không tiết lộ đáp án ngay sau câu hỏi''.
+    \item \textbf{Ưu tiên yêu cầu có thể kiểm tra được:} ``28 câu, mỗi chương 4 câu'' rõ ràng hơn ``một bộ câu hỏi đầy đủ''; ``giải thích từng ký hiệu trong công thức'' cụ thể hơn ``giải thích dễ hiểu''.
+    \item \textbf{Sắp xếp yêu cầu theo đúng trình tự sử dụng:} Với tài liệu ôn tập, đặt đề bài trước, gợi ý sau và lời giải cuối cùng. Với nội dung giảng dạy, đi từ trực giác đến định nghĩa, công thức và ứng dụng.
+    \item \textbf{Tránh quy định quá mức (Over-constraining):} Không phải nhiệm vụ nào cũng cần giới hạn số từ, chia quá nhiều mục nhỏ hoặc chỉ định vai trò; các ràng buộc thừa có thể làm giảm tính linh hoạt.
+    \item \textbf{Tinh chỉnh prompt qua nhiều lần thử:} Sau khi xem kết quả, xác định chính xác phần nào còn thiếu, quá khó hoặc sai sót rồi bổ sung đúng ràng buộc tương ứng thay vì chỉ viết lại prompt dài hơn.
+\end{itemize}
+
+\end{document}

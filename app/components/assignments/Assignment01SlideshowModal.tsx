@@ -97,7 +97,7 @@ export function Assignment01SlideshowModal({
         </div>
 
         {/* 12-Step Quick Jump Strip */}
-        <div className="flex items-center gap-1.5 overflow-x-auto border-b border-[#E8E4DC] bg-[#FAF8F4] px-5 py-2.5 sm:px-6">
+        <div className="flex flex-wrap items-center justify-center gap-1.5 border-b border-[#E8E4DC] bg-[#FAF8F4] px-5 py-2.5 sm:px-6">
           {ASSIGNMENT_01_STEPS.map((step, idx) => {
             const active = idx === stepIndex;
             return (

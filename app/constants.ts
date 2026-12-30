@@ -128,6 +128,10 @@ export const textContent = {
     title: "Viết Prompt hiệu quả cho các tác vụ học tập",
     category: "BÀI 3. TỔNG QUAN VỀ TRÍ TUỆ NHÂN TẠO",
     year: "2026",
+    pdfPreviewUrl:
+      "https://drive.google.com/file/d/1ReAaIg3-rWD8FUTvoJ-J-I9F-aca4MfZ/preview",
+    pdfExternalUrl:
+      "https://drive.google.com/file/d/1ReAaIg3-rWD8FUTvoJ-J-I9F-aca4MfZ/view?usp=drive_link",
     summary:
       "Trình bày sự so sánh giữa Prompt ban đầu và Prompt cải tiến cùng kết quả đầu ra từ AI.",
     deliverablesText:
@@ -222,11 +226,11 @@ export const textContent = {
   },
 
   summaryPage: {
-    metaTitle: "Tổng kết — Ngô Quang Dương",
+    metaTitle: "Tổng kết - Ngô Quang Dương",
     metaDescription:
       "Tổng hợp những kiến thức, kinh nghiệm và bài học rút ra qua các bài tập toán học.",
     backToHome: "Giới thiệu",
-    badgeLabel: "TỔNG KẾT / VOL. 01",
+    badgeLabel: "TỔNG KẾT",
     eyebrow: "NHẬT KÝ HỌC TẬP",
     heading: "Những gì mình đã học được",
     intro:
