@@ -20,7 +20,7 @@ import {
 import { textContent } from "../../constants";
 import { FormattedText } from "../FormattedText";
 import { AssignmentTemplate } from "../templates/AssignmentTemplate";
-import { PdfPreviewModal } from "./Assignment01PdfPreviewModal";
+import { PdfPreviewModal } from "../PdfPreviewModal";
 
 interface AssignmentProps {
   assignment: AssignmentItem;

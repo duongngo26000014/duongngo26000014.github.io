@@ -1,11 +1,18 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Maximize2, X } from "lucide-react";
 import { ASSIGNMENT_01_STEPS } from "../../data/assignment01";
+import { Modal } from "../Modal";
 
 interface Assignment01SlideshowModalProps {
   open: boolean;
   initialStepIndex?: number;
   onClose: () => void;
+}
+
+interface FullscreenImage {
+  src: string;
+  alt: string;
+  caption: string;
 }
 
 export function Assignment01SlideshowModal({
@@ -14,17 +21,17 @@ export function Assignment01SlideshowModal({
   onClose,
 }: Assignment01SlideshowModalProps) {
   const [stepIndex, setStepIndex] = useState(initialStepIndex);
-  const [fullscreenImage, setFullscreenImage] = useState<{
-    src: string;
-    alt: string;
-    caption: string;
-  } | null>(null);
+  // The image is kept after closing so the lightbox can fade out with its content.
+  const [fullscreenImage, setFullscreenImage] = useState<FullscreenImage | null>(
+    null
+  );
+  const [fullscreenOpen, setFullscreenOpen] = useState(false);
   const bodyRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (open) {
       setStepIndex(initialStepIndex);
-      setFullscreenImage(null);
+      setFullscreenOpen(false);
     }
   }, [open, initialStepIndex]);
 
@@ -36,9 +43,9 @@ export function Assignment01SlideshowModal({
     if (!open) return;
 
     function handleKeyDown(e: KeyboardEvent) {
-      if (fullscreenImage) {
+      if (fullscreenOpen) {
         if (e.key === "Escape") {
-          setFullscreenImage(null);
+          setFullscreenOpen(false);
         }
         return;
       }
@@ -56,24 +63,19 @@ export function Assignment01SlideshowModal({
 
     document.addEventListener("keydown", handleKeyDown);
     return () => document.removeEventListener("keydown", handleKeyDown);
-  }, [open, fullscreenImage, onClose]);
-
-  if (!open) return null;
+  }, [open, fullscreenOpen, onClose]);
 
   const totalSteps = ASSIGNMENT_01_STEPS.length;
   const currentStep = ASSIGNMENT_01_STEPS[stepIndex];
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-label={`Slideshow Bước ${currentStep.number}: ${currentStep.title}`}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-3 sm:p-5 backdrop-blur-xs"
-      onClick={onClose}
-    >
-      <div
-        className="flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-[#DFDAD0] bg-[#F8F7F2] shadow-2xl"
-        onClick={(e) => e.stopPropagation()}
+    <>
+      <Modal
+        open={open}
+        onClose={onClose}
+        ariaLabel={`Slideshow Bước ${currentStep.number}: ${currentStep.title}`}
+        closeOnEscape={false}
+        panelClassName="flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-[#DFDAD0] bg-[#F8F7F2] shadow-2xl"
       >
         {/* Header */}
         <div className="flex items-start justify-between gap-4 border-b border-[#E5E0D7] bg-[#EFECE6] px-5 py-4 sm:px-6">
@@ -157,13 +159,14 @@ export function Assignment01SlideshowModal({
                 <div className="group relative flex justify-center bg-[#181615]/5 p-2 sm:p-3">
                   <button
                     type="button"
-                    onClick={() =>
+                    onClick={() => {
                       setFullscreenImage({
                         src: frame.image,
                         alt,
                         caption: frame.caption,
-                      })
-                    }
+                      });
+                      setFullscreenOpen(true);
+                    }}
                     aria-label={`Xem toàn màn hình ${alt}`}
                     className="relative cursor-zoom-in focus:outline-none"
                   >
@@ -185,54 +188,54 @@ export function Assignment01SlideshowModal({
             );
           })}
         </div>
-      </div>
+      </Modal>
 
       {/* Fullscreen Image Lightbox */}
-      {fullscreenImage && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={fullscreenImage.alt}
-          className="fixed inset-0 z-[60] flex flex-col bg-black/92 backdrop-blur-xs"
-          onClick={(e) => {
-            e.stopPropagation();
-            setFullscreenImage(null);
-          }}
-        >
-          <div
-            className="flex items-center justify-between gap-4 border-b border-white/10 bg-[#181615]/95 px-4 py-3 text-white sm:px-6"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <p className="truncate text-xs sm:text-sm font-medium text-[#E9E4DC]">
-              {fullscreenImage.alt}
-            </p>
-            <button
-              type="button"
-              onClick={() => setFullscreenImage(null)}
-              aria-label="Đóng chế độ toàn màn hình"
-              className="rounded-full bg-white/10 p-1.5 text-white hover:bg-[#E85322] transition-colors cursor-pointer shrink-0"
-            >
-              <X className="h-4 w-4" aria-hidden="true" />
-            </button>
-          </div>
-
-          <div className="flex flex-1 items-center justify-center p-4 sm:p-6">
-            <img
-              src={fullscreenImage.src}
-              alt={fullscreenImage.alt}
+      <Modal
+        open={open && fullscreenOpen}
+        onClose={() => setFullscreenOpen(false)}
+        ariaLabel={fullscreenImage?.alt ?? "Ảnh toàn màn hình"}
+        closeOnEscape={false}
+        bare
+        overlayClassName="z-[60] flex-col bg-black/92"
+      >
+        {fullscreenImage && (
+          <>
+            <div
+              className="flex items-center justify-between gap-4 border-b border-white/10 bg-[#181615]/95 px-4 py-3 text-white sm:px-6"
               onClick={(e) => e.stopPropagation()}
-              className="max-h-[80vh] max-w-full rounded-lg object-contain shadow-2xl"
-            />
-          </div>
+            >
+              <p className="truncate text-xs sm:text-sm font-medium text-[#E9E4DC]">
+                {fullscreenImage.alt}
+              </p>
+              <button
+                type="button"
+                onClick={() => setFullscreenOpen(false)}
+                aria-label="Đóng chế độ toàn màn hình"
+                className="rounded-full bg-white/10 p-1.5 text-white hover:bg-[#E85322] transition-colors cursor-pointer shrink-0"
+              >
+                <X className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
 
-          <div
-            className="border-t border-white/10 bg-[#181615]/95 px-5 py-3 text-center text-xs sm:text-sm text-[#D8D3CC]"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {fullscreenImage.caption}
-          </div>
-        </div>
-      )}
-    </div>
+            <div className="flex flex-1 items-center justify-center p-4 sm:p-6">
+              <img
+                src={fullscreenImage.src}
+                alt={fullscreenImage.alt}
+                onClick={(e) => e.stopPropagation()}
+                className="max-h-[80vh] max-w-full rounded-lg object-contain shadow-2xl"
+              />
+            </div>
+
+            <div
+              className="border-t border-white/10 bg-[#181615]/95 px-5 py-3 text-center text-xs sm:text-sm text-[#D8D3CC]"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {fullscreenImage.caption}
+            </div>
+          </>
+        )}
+      </Modal>
+    </>
   );
 }

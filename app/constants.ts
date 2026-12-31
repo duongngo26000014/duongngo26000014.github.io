@@ -98,7 +98,7 @@ export const textContent = {
 
   assignment1: {
     title: "Thao tác cơ bản với tệp tin và thư mục",
-    category: "BÀI 1. MÁY TÍNH VÀ CÁC THIẾT BỊ NGOAI VI",
+    category: "BÀI 1. MÁY TÍNH VÀ CÁC THIẾT BỊ NGOẠI VI",
     year: "2026",
     pdfPreviewUrl:
       "https://drive.google.com/file/d/1FS8GVIsdHi5ORT9glkYCFEhS5YuiQYBA/preview",
