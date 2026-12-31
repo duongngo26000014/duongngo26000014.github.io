@@ -171,6 +171,38 @@ export const textContent = {
     category: "BÀI 6. AN TOÀN VÀ LIÊM CHÍNH HỌC THUẬT TRONG MÔI TRƯỜNG SỐ",
     year: "2026",
     streamNote: "Infographic",
+    documents: {
+      phan1: {
+        previewUrl:
+          "https://drive.google.com/file/d/1QsO7HJaAnSuhVv1_E_2kpsqv3TuKrnux/preview",
+        externalUrl:
+          "https://drive.google.com/file/d/1QsO7HJaAnSuhVv1_E_2kpsqv3TuKrnux/view?usp=drivesdk",
+      },
+      phan2BaoCao: {
+        previewUrl:
+          "https://drive.google.com/file/d/1vWKRV39MMQKOupkwrgehVXvwVz96CGRA/preview",
+        externalUrl:
+          "https://drive.google.com/file/d/1vWKRV39MMQKOupkwrgehVXvwVz96CGRA/view?usp=drivesdk",
+      },
+      phan2SanPham: {
+        previewUrl:
+          "https://drive.google.com/file/d/1RzIu2dy1s2NLXQ5R8PH4zLtGHl40Xpho/preview",
+        externalUrl:
+          "https://drive.google.com/file/d/1RzIu2dy1s2NLXQ5R8PH4zLtGHl40Xpho/view?usp=drivesdk",
+      },
+      phan3: {
+        previewUrl:
+          "https://drive.google.com/file/d/1znEJi7j-QJjGv7_3BVyJUa3pE_2Rs7q9/preview",
+        externalUrl:
+          "https://drive.google.com/file/d/1znEJi7j-QJjGv7_3BVyJUa3pE_2Rs7q9/view?usp=drivesdk",
+      },
+      phan4: {
+        previewUrl:
+          "https://drive.google.com/file/d/1skc-8Lahkb5rz5thVpOyCJO_uPX9kIpR/preview",
+        externalUrl:
+          "https://drive.google.com/file/d/1skc-8Lahkb5rz5thVpOyCJO_uPX9kIpR/view?usp=drivesdk",
+      },
+    },
     summary:
       "Trình bày bộ nguyên tắc cá nhân về sử dụng AI có trách nhiệm dựa trên các nghiên cứu đã thực hiện.",
     deliverablesText:
