@@ -70,37 +70,6 @@ export function VideoTemplate({
             allowFullScreen
           />
         </div>
-
-        <div className="rounded-xl bg-[#EFECE6] p-6 sm:p-7">
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-12">
-            <div className="md:col-span-7">
-              <p className="font-mono text-[10px] sm:text-[11px] tracking-[0.16em] text-[#C85A32] uppercase">
-                {textContent.assignmentPage.overviewHeading}
-              </p>
-              <p className="mt-2.5 text-sm sm:text-[15px] leading-relaxed text-[#3A3531]">
-                {assignment.summary}
-              </p>
-            </div>
-            <div className="md:col-span-5 md:border-l md:border-[#DFDAD0] md:pl-6">
-              <p className="font-mono text-[10px] sm:text-[11px] tracking-[0.16em] text-[#8E8882] uppercase">
-                {textContent.assignmentPage.deliverablesHeading}
-              </p>
-              <p className="mt-2.5 text-xs sm:text-[13px] leading-relaxed text-[#5E5852]">
-                {assignment.deliverablesText}
-              </p>
-              <div className="mt-3 flex flex-wrap gap-1.5">
-                {assignment.deliverables.map((item) => (
-                  <span
-                    key={item}
-                    className="rounded-full bg-[#E5E0D7] px-2.5 py-1 text-[11px] font-medium text-[#3A3531]"
-                  >
-                    {item}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
       </div>
 
       {/* Custom per-video content */}

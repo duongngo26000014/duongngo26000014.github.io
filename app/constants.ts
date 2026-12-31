@@ -152,7 +152,14 @@ export const textContent = {
     title: "Sử dụng AI tạo sinh để hỗ trợ sáng tạo nội dung",
     category: "BÀI 5. SÁNG TẠO NỘI DUNG SỐ",
     year: "2026",
-    streamNote: "Infographic",
+    pdfPreviewUrl:
+      "https://drive.google.com/file/d/1_Sy8KICxdnyfrGJNhi6znbXko5501QKf/preview",
+    pdfExternalUrl:
+      "https://drive.google.com/file/d/1_Sy8KICxdnyfrGJNhi6znbXko5501QKf/view?usp=drive_link",
+    slidesPreviewUrl:
+      "https://drive.google.com/file/d/19RpxDgRp-QTHqhDBFRE30vzWg5_ZnyZf/preview",
+    slidesExternalUrl:
+      "https://drive.google.com/file/d/19RpxDgRp-QTHqhDBFRE30vzWg5_ZnyZf/view?usp=drivesdk",
     summary:
       "Trưng bày sản phẩm nội dung số hoàn thiện (hình ảnh, video hoặc bài viết) được hỗ trợ bởi AI.",
     deliverablesText:
@@ -163,6 +170,7 @@ export const textContent = {
     title: "Sử dụng AI có trách nhiệm trong học tập và nghiên cứu",
     category: "BÀI 6. AN TOÀN VÀ LIÊM CHÍNH HỌC THUẬT TRONG MÔI TRƯỜNG SỐ",
     year: "2026",
+    streamNote: "Infographic",
     summary:
       "Trình bày bộ nguyên tắc cá nhân về sử dụng AI có trách nhiệm dựa trên các nghiên cứu đã thực hiện.",
     deliverablesText:
@@ -186,10 +194,14 @@ export const textContent = {
     category: "VIDEO BÀI TẬP NHÓM GIỮA KỲ",
     year: "2026",
     youtubeId: "x8b5ZPdh81E",
+    pdfPreviewUrl:
+      "https://drive.google.com/file/d/1eoWtiagsftWDFh_ZUmWU7GuKSCMrhW0m/preview",
+    pdfExternalUrl:
+      "https://drive.google.com/file/d/1eoWtiagsftWDFh_ZUmWU7GuKSCMrhW0m/view?usp=drive_link",
     summary:
-      "Featured video presentation highlighting mathematical ideas, visual intuition, and step-by-step exposition.",
+      "Video thuyết trình của Nhóm 29 (lớp QHT8) giới thiệu ba ứng dụng tiêu biểu của AI trong khoa học tự nhiên và kỹ thuật: lập lộ trình xe tự hành Perseverance trên Sao Hỏa, dự báo thời tiết toàn cầu AIFS của ECMWF, và hỗ trợ tìm & kiểm chứng chứng minh toán học với Lean.",
     deliverablesText:
-      "Full-width YouTube presentation paired with structured notes and archive navigation.",
+      "Video thuyết trình nhóm (5–7 phút) kèm kịch bản chuẩn hóa, slide Canva AI, dựng bằng Kdenlive và hồ sơ làm việc nhóm.",
   },
 
   assignmentModal: {
@@ -207,8 +219,8 @@ export const textContent = {
     linkAssignment2: "Bài tập 02",
     linkAssignment3: "Bài tập 03",
     linkAssignment4: "Bài tập 04",
-    linkAssignment5: "Bài tập 05 (Infographic)",
-    linkAssignment6: "Bài tập 06",
+    linkAssignment5: "Bài tập 05",
+    linkAssignment6: "Bài tập 06 (Infographic)",
     linkAssignment7: "Bài tập 07",
     linkVideo: "Video",
     linkSummary: "Tổng kết",
