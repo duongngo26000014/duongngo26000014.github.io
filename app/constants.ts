@@ -45,12 +45,7 @@ export const textContent = {
           number: "02",
           title: "Trang bị kinh nghiệm sử dụng AI và công cụ số",
           description: "Tiếp thu các tiến bộ trong AI, lập trình, các công cụ số để phát triển.",
-        },
-        {
-          number: "03",
-          title: "Trình bày lập luận rõ ràng, có trách nhiệm",
-          description: "Giải thích vì sao một kết quả đúng, thay vì chỉ nêu đáp án.",
-        },
+        }
       ],
     },
     portfolioPurpose: {
@@ -142,6 +137,8 @@ export const textContent = {
     title: "Sử dụng công cụ hợp tác trực tuyến cho dự án nhóm",
     category: "BÀI 4. GIAO TIẾP VÀ HỢP TÁC TRONG MÔI TRƯỜNG SỐ",
     year: "2026",
+    pdfPreviewUrl: "",
+    pdfExternalUrl: "",
     summary:
       "Trình bày minh chứng về việc sử dụng công cụ quản lý dự án nhóm và cách thức phối hợp trực tuyến.",
     deliverablesText:
@@ -233,7 +230,7 @@ export const textContent = {
     summary:
       "Video thuyết trình của Nhóm 29 (lớp QHT8) giới thiệu ba ứng dụng tiêu biểu của AI trong khoa học tự nhiên và kỹ thuật: lập lộ trình xe tự hành Perseverance trên Sao Hỏa, dự báo thời tiết toàn cầu AIFS của ECMWF, và hỗ trợ tìm & kiểm chứng chứng minh toán học với Lean.",
     deliverablesText:
-      "Video thuyết trình nhóm (5–7 phút) kèm kịch bản chuẩn hóa, slide Canva AI, dựng bằng Kdenlive và hồ sơ làm việc nhóm.",
+      "Video thuyết trình nhóm (5-7 phút) kèm kịch bản chuẩn hóa, slide Canva AI, dựng bằng Kdenlive và hồ sơ làm việc nhóm.",
   },
 
   assignmentModal: {
@@ -261,7 +258,7 @@ export const textContent = {
     githubUrl: "https://github.com/duongngo26000014",
     githubHandleLabel: "github.com/duongngo26000014",
     copyrightText: "© 2026 Ngô Quang Dương. All rights reserved.",
-    privacyNotice: "Trang web này không sử dụng cookie và không theo dõi người dùng.",
+    privacyNotice: "Trang web này không không theo dõi người dùng.",
   },
 
   scrollToTop: {
@@ -270,6 +267,16 @@ export const textContent = {
   },
 
   summaryPage: {
+    takeaway1Title: "",
+    takeaway1Body: "",
+    takeaway2Title: "",
+    takeaway2Body: "",
+    takeaway3Title: "",
+    takeaway3Body: "",
+    takeawaysHeading: "",
+    reflectionsHeading: "",
+    reflectionsPlaceholder: "",
+    intro: "",
     metaTitle: "Tổng kết - Ngô Quang Dương",
     metaDescription:
       "Tổng hợp những kiến thức, kinh nghiệm và bài học rút ra qua các bài tập toán học.",
@@ -277,21 +284,6 @@ export const textContent = {
     badgeLabel: "TỔNG KẾT",
     eyebrow: "NHẬT KÝ HỌC TẬP",
     heading: "Những gì mình đã học được",
-    intro:
-      "Trang này tổng hợp lại các kiến thức cốt lõi, kỹ năng lập trình tính toán và kinh nghiệm trình bày toán học rút ra trong quá trình thực hiện 7 bài tập và video.",
-    takeawaysHeading: "ĐIỂM NHẤN CHÍNH",
-    takeaway1Title: "Tư duy chứng minh & trực giác",
-    takeaway1Body:
-      "Kết nối giữa lập luận chặt chẽ trên giấy với biểu diễn hình học giúp hiểu sâu bản chất định lý.",
-    takeaway2Title: "Tính toán số & mô phỏng",
-    takeaway2Body:
-      "Chuyển các mô hình giải tích và xác suất thành chương trình trực quan, kiểm chứng sai số thực nghiệm.",
-    takeaway3Title: "Trình bày & truyền đạt",
-    takeaway3Body:
-      "Sắp xếp nội dung bằng LaTeX, đồ thị tương tác và video để ý tưởng trừu tượng trở nên dễ tiếp cận.",
-    reflectionsHeading: "GHI CHÚ THEO TỪNG BÀI TẬP",
-    reflectionsPlaceholder:
-      "Ghi chú chi tiết và tổng kết riêng cho từng bài tập sẽ tiếp tục được cập nhật tại đây.",
     footerLabel: "Ngô Quang Dương / Tổng kết",
     exploreFirstAssignment: "Xem bài tập 01",
   },

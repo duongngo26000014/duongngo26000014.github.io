@@ -98,15 +98,6 @@ export function Banner() {
               {portfolioPurpose.description}
             </p>
           </div>
-
-          <div className="mt-6 border-t border-[#E0CEBE] pt-4">
-            <p className="font-mono text-[10px] tracking-[0.14em] text-[#9E4425] uppercase">
-              {portfolioPurpose.courseLabel}
-            </p>
-            <p className="mt-1 text-xs sm:text-[13px] font-semibold text-[#1A1715]">
-              {portfolioPurpose.courseName}
-            </p>
-          </div>
         </div>
       </section>
     </div>
